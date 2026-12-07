@@ -1,0 +1,474 @@
+{
+  "demo": true,
+  "recruitment": [
+    {
+      "terminal": "Houston",
+      "week": "2026-10-26",
+      "added": 4,
+      "exited": 2,
+      "leads": 65,
+      "applications": 17,
+      "processing": 15
+    },
+    {
+      "terminal": "Houston",
+      "week": "2026-11-02",
+      "added": 5,
+      "exited": 2,
+      "leads": 68,
+      "applications": 18,
+      "processing": 16
+    },
+    {
+      "terminal": "Houston",
+      "week": "2026-11-09",
+      "added": 6,
+      "exited": 2,
+      "leads": 71,
+      "applications": 19,
+      "processing": 17
+    },
+    {
+      "terminal": "Houston",
+      "week": "2026-11-16",
+      "added": 4,
+      "exited": 2,
+      "leads": 74,
+      "applications": 20,
+      "processing": 18
+    },
+    {
+      "terminal": "Houston",
+      "week": "2026-11-23",
+      "added": 5,
+      "exited": 2,
+      "leads": 77,
+      "applications": 21,
+      "processing": 19
+    },
+    {
+      "terminal": "Houston",
+      "week": "2026-11-30",
+      "added": 6,
+      "exited": 2,
+      "leads": 80,
+      "applications": 22,
+      "processing": 20
+    },
+    {
+      "terminal": "Newark",
+      "week": "2026-10-26",
+      "added": 3,
+      "exited": 2,
+      "leads": 55,
+      "applications": 14,
+      "processing": 10
+    },
+    {
+      "terminal": "Newark",
+      "week": "2026-11-02",
+      "added": 4,
+      "exited": 2,
+      "leads": 58,
+      "applications": 15,
+      "processing": 11
+    },
+    {
+      "terminal": "Newark",
+      "week": "2026-11-09",
+      "added": 5,
+      "exited": 2,
+      "leads": 61,
+      "applications": 16,
+      "processing": 12
+    },
+    {
+      "terminal": "Newark",
+      "week": "2026-11-16",
+      "added": 3,
+      "exited": 2,
+      "leads": 64,
+      "applications": 17,
+      "processing": 13
+    },
+    {
+      "terminal": "Newark",
+      "week": "2026-11-23",
+      "added": 4,
+      "exited": 2,
+      "leads": 67,
+      "applications": 18,
+      "processing": 14
+    },
+    {
+      "terminal": "Newark",
+      "week": "2026-11-30",
+      "added": 5,
+      "exited": 2,
+      "leads": 70,
+      "applications": 19,
+      "processing": 15
+    },
+    {
+      "terminal": "Elwood",
+      "week": "2026-10-26",
+      "added": 2,
+      "exited": 1,
+      "leads": 45,
+      "applications": 11,
+      "processing": 7
+    },
+    {
+      "terminal": "Elwood",
+      "week": "2026-11-02",
+      "added": 3,
+      "exited": 1,
+      "leads": 48,
+      "applications": 12,
+      "processing": 8
+    },
+    {
+      "terminal": "Elwood",
+      "week": "2026-11-09",
+      "added": 4,
+      "exited": 1,
+      "leads": 51,
+      "applications": 13,
+      "processing": 9
+    },
+    {
+      "terminal": "Elwood",
+      "week": "2026-11-16",
+      "added": 2,
+      "exited": 1,
+      "leads": 54,
+      "applications": 14,
+      "processing": 10
+    },
+    {
+      "terminal": "Elwood",
+      "week": "2026-11-23",
+      "added": 3,
+      "exited": 1,
+      "leads": 57,
+      "applications": 15,
+      "processing": 11
+    },
+    {
+      "terminal": "Elwood",
+      "week": "2026-11-30",
+      "added": 4,
+      "exited": 1,
+      "leads": 60,
+      "applications": 16,
+      "processing": 12
+    },
+    {
+      "terminal": "Memphis",
+      "week": "2026-10-26",
+      "added": 3,
+      "exited": 2,
+      "leads": 50,
+      "applications": 12,
+      "processing": 5
+    },
+    {
+      "terminal": "Memphis",
+      "week": "2026-11-02",
+      "added": 4,
+      "exited": 2,
+      "leads": 53,
+      "applications": 13,
+      "processing": 6
+    },
+    {
+      "terminal": "Memphis",
+      "week": "2026-11-09",
+      "added": 5,
+      "exited": 2,
+      "leads": 56,
+      "applications": 14,
+      "processing": 7
+    },
+    {
+      "terminal": "Memphis",
+      "week": "2026-11-16",
+      "added": 3,
+      "exited": 2,
+      "leads": 59,
+      "applications": 15,
+      "processing": 8
+    },
+    {
+      "terminal": "Memphis",
+      "week": "2026-11-23",
+      "added": 4,
+      "exited": 2,
+      "leads": 62,
+      "applications": 16,
+      "processing": 9
+    },
+    {
+      "terminal": "Memphis",
+      "week": "2026-11-30",
+      "added": 5,
+      "exited": 2,
+      "leads": 65,
+      "applications": 17,
+      "processing": 10
+    },
+    {
+      "terminal": "Savannah",
+      "week": "2026-10-26",
+      "added": 2,
+      "exited": 1,
+      "leads": 30,
+      "applications": 7,
+      "processing": 3
+    },
+    {
+      "terminal": "Savannah",
+      "week": "2026-11-02",
+      "added": 3,
+      "exited": 1,
+      "leads": 33,
+      "applications": 8,
+      "processing": 4
+    },
+    {
+      "terminal": "Savannah",
+      "week": "2026-11-09",
+      "added": 4,
+      "exited": 1,
+      "leads": 36,
+      "applications": 9,
+      "processing": 5
+    },
+    {
+      "terminal": "Savannah",
+      "week": "2026-11-16",
+      "added": 2,
+      "exited": 1,
+      "leads": 39,
+      "applications": 10,
+      "processing": 6
+    },
+    {
+      "terminal": "Savannah",
+      "week": "2026-11-23",
+      "added": 3,
+      "exited": 1,
+      "leads": 42,
+      "applications": 11,
+      "processing": 7
+    },
+    {
+      "terminal": "Savannah",
+      "week": "2026-11-30",
+      "added": 4,
+      "exited": 1,
+      "leads": 45,
+      "applications": 12,
+      "processing": 8
+    }
+  ],
+  "terminals": [
+    {
+      "name": "Los Angeles",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Newark",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Elwood",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Houston",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Mobile",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Memphis",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "New Orleans",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Savannah",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Charleston",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Baltimore",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Seattle",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Chesapeake",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Philadelphia",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    },
+    {
+      "name": "Vancouver",
+      "benefits": "",
+      "lanes": "",
+      "rates": "",
+      "manager": "",
+      "managerEmail": "",
+      "driverManager": "",
+      "driverEmail": "",
+      "recruiter": "",
+      "recruiterEmail": ""
+    }
+  ],
+  "marketing": [
+    {
+      "platform": "Indeed",
+      "campaign": "Illustrative campaign",
+      "start": "2026-11-05",
+      "end": "",
+      "spend": 18000,
+      "leads": 150,
+      "invoices": 4000
+    },
+    {
+      "platform": "Google Ads",
+      "campaign": "Illustrative campaign",
+      "start": "2026-11-12",
+      "end": "",
+      "spend": 14000,
+      "leads": 100,
+      "invoices": 3000
+    },
+    {
+      "platform": "Meta",
+      "campaign": "Illustrative campaign",
+      "start": "2026-11-19",
+      "end": "",
+      "spend": 8000,
+      "leads": 70,
+      "invoices": 1500
+    }
+  ]
+}
