@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>First Mile Command Center</title>
+  <title>First Mile Command Center | V4.2</title>
   <style>
     :root{
       --nav:#062844;
@@ -113,7 +113,11 @@
     @media (max-width:1400px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2,.grid-3,.terminal-hero,.split-2{grid-template-columns:1fr}.terminal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:900px){aside{position:static;width:100%;flex:0 0 auto}.layout{display:block}main{margin-left:0;padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-grid{grid-template-columns:1fr}.terminal-grid{grid-template-columns:1fr}}
     @media print{aside,.top-controls,.capacity-toolbar,.admin-actions,.msg{display:none!important}main{margin:0;padding:0}.panel,.metric-card{box-shadow:none}}
-  </style>
+  
+:root{--bg:#edf2f6;--line:#d5e0e8;--shadow:0 2px 7px rgba(9,37,66,.06);--radius:8px}
+body{font-family:Arial,Helvetica,sans-serif}aside{width:218px;flex-basis:218px;padding:17px 13px;background:#082b46;gap:8px}main{margin-left:218px;padding:20px 24px 30px}.brand{padding:3px 7px 22px}.brand-badge{border-radius:5px}.brand h1{font-size:18px}.brand small{font-size:11px;line-height:1.35}.nav-btn{border:1px solid transparent;border-radius:6px;font-size:14px;font-weight:500;padding:12px;gap:12px}.nav-btn.active{background:#008fb4;border-color:#16b4d3}.nav-btn:hover:not(.active){background:#133c58}.nav-btn .ico{display:flex;align-items:center;justify-content:center;width:22px;height:22px}.nav-btn svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.admin-block{margin-top:auto}.aside-foot{margin-top:8px}.nav-divider{margin:10px 7px}.panel{border-radius:8px;padding:16px 19px;box-shadow:var(--shadow)}.metric-card{border-radius:8px;box-shadow:var(--shadow);padding:13px 16px}.metric-label{font-size:11px;letter-spacing:.5px}.metric-value{font-size:30px}.metric-value.teal{color:#12334b}.metric-value.green{color:#168052}.metric-value.red{color:#be4746}.metric-note{font-size:11px}.metric-delta{border-radius:4px}.topline{align-items:center;border-bottom:1px solid #d9e3eb;padding:0 0 13px}.page-title{font-size:30px!important;letter-spacing:-.6px}.section-kicker{font-size:11px;font-weight:700;letter-spacing:1px;color:#536e81;margin:16px 0 8px;text-transform:uppercase}.overview-ytd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.overview-ytd .metric-card{border-left:3px solid #00a4cc;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px}.overview-ytd .metric-top{margin:0}.overview-ytd .metric-value{grid-column:2;grid-row:1/3;font-size:34px}.overview-ytd .metric-note{margin:0}.overview-week{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 14px;gap:10px}.overview-week .metric-value{font-size:28px}.trend-hero{margin:14px 0}.trend-hero .panel-sub{margin-bottom:0}.chartlegend{display:flex;gap:20px;align-items:center;font-size:12px;color:#526b7c;margin:12px 0 1px;flex-wrap:wrap}.legend-square{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.chart svg{max-height:340px}.trend-hero svg{display:block;width:100%;max-height:320px}.overview-network{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:14px}.map-svg{width:100%;display:block;max-height:390px;background:#f4f8fa;border:1px solid #e4edf2;border-radius:6px}.map-terminal{cursor:pointer;outline:none}.map-terminal:focus circle,.map-terminal:hover circle{stroke:#0b2d46;stroke-width:3}.map-label{font-size:11px;font-weight:700;fill:#12334b;paint-order:stroke;stroke:#f7fbfd;stroke-width:3px;stroke-linejoin:round}.maplegend{font-size:11px;display:flex;gap:13px;flex-wrap:wrap;margin-top:9px;color:#526b7c}.network-stats .summary-row{padding:12px 0}.network-stats .summary-row .big{font-size:13px}.network-stats .summary-row b{font-size:20px}.version-tag{font-size:10px;letter-spacing:.5px;color:#526b7c;border:1px solid #d6e1e7;padding:5px 8px;border-radius:4px;white-space:nowrap}.contact-item b,.mini-card .k,th,.metric-label{text-transform:uppercase}.contact-item{text-transform:uppercase}.table-scroll{overflow:auto}.nav-btn:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #00a9d0;outline-offset:2px}
+@media(max-width:1250px){.overview-week{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-network{grid-template-columns:1fr}}@media(max-width:900px){aside{width:100%;position:static}.admin-block{margin-top:8px}main{margin:0;padding:12px}.overview-ytd{grid-template-columns:1fr}.overview-week{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-network{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -126,8 +130,8 @@
       </div>
     </div>
     <div id="primaryNav" class="nav-group"></div>
-    <div class="nav-divider"></div>
-    <div id="adminNav" class="nav-group"></div>
+    <div class="admin-block"><div class="nav-divider"></div>
+    <div id="adminNav" class="nav-group"></div></div>
     <div class="aside-foot">North America<br>Multi-Carrier Procurement</div>
   </aside>
   <main>
@@ -162,8 +166,9 @@ function niceDate(dateStr){
   return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 }
 function weekDisplay(dateStr){ return `${isoWeekLabel(dateStr)} · ${niceDate(dateStr)}`; }
+function isoYear(ds){ if(!ds)return null;const date=new Date(ds+'T00:00:00Z');const day=date.getUTCDay()||7;date.setUTCDate(date.getUTCDate()+4-day);return date.getUTCFullYear(); }
 function allWeeks(){ return sortUnique((d.recruitment||[]).map(r=>r.week)); }
-function lastWeek(){ const w = allWeeks(); return w[w.length-1] || ''; }
+function lastWeek(){ const w=allWeeks().filter(w=>{const r=networkRec(w);return r&&['added','exited','leads','applications','processing'].some(k=>num(r[k]));});return w[w.length-1]||''; }
 function periods(){ return Array.isArray(d.periods) ? d.periods : []; }
 function currentRequirementPeriod(){ return periods()[0] || ''; }
 function periodLabel(p){ if(!p) return '—'; return p.replace('2026-','').replace('2027-','2027 ').replace('W','W').replace('Q','Q'); }
@@ -171,10 +176,8 @@ function networkRec(week){ return (d.recruitment||[]).find(r=>r.terminal==='NAM'
 function terminals(){ return Array.isArray(d.terminals)?d.terminals:[]; }
 function termByCode(code){ return terminals().find(t=>t.code===code); }
 function requirementFor(t, period){
-  const reqs = t?.capacity?.requirements || {};
-  if(period && num(reqs[period])) return reqs[period];
-  const first = Object.values(reqs).find(v => num(v));
-  return typeof first === 'number' ? first : null;
+  const reqs=t?.capacity?.requirements||{};
+  return period && num(reqs[period]) ? reqs[period] : null;
 }
 function balanceFor(t, period){
   const pool = t?.capacity?.pool;
@@ -189,21 +192,20 @@ function terminalName(t){ return `${t.name}${t.code ? ` (${t.code})` : ''}`; }
 function profileImage(t){ return t?.profile?.image && /^data:image\/(webp|png|jpeg);base64,/.test(t.profile.image) ? `<img class="profile-image" src="${t.profile.image}" alt="${esc(t.name)} reference">` : `<div class="empty">No terminal profile image has been uploaded yet for ${esc(t.name)}.</div>`; }
 function netGrowth(rec){ return rec && num(rec.added) && num(rec.exited) ? rec.added-rec.exited : null; }
 function safeDelta(value, baseline){ if(!num(value) || !num(baseline) || baseline===0) return null; return ((value-baseline)/baseline)*100; }
-function deltaBadge(delta){ if(delta==null) return ''; const up = delta >= 0; const sign = up ? '+' : ''; return `<span class="metric-delta ${up?'':'down'}">${sign}${Math.round(delta)}%</span>`; }
+function deltaBadge(delta, inverse=false){ if(delta==null) return ''; const up = inverse ? delta<=0 : delta>=0; const sign = delta>0 ? '+' : ''; return `<span class="metric-delta ${up?'':'down'}">${sign}${Math.round(delta)}%</span>`; }
 function card(label, value, note='', cls='teal', delta=null){
-  return `<div class="metric-card"><div class="metric-top"><div class="metric-label">${esc(label)}</div>${deltaBadge(delta)}</div><div class="metric-value ${cls}">${esc(value)}</div><div class="metric-note">${esc(note)}</div></div>`;
+  return `<div class="metric-card"><div class="metric-top"><div class="metric-label">${esc(label)}</div>${deltaBadge(delta, label.toLowerCase().includes("termination"))}</div><div class="metric-value ${cls}">${esc(value)}</div><div class="metric-note">${esc(note)}</div></div>`;
 }
-function primaryNav(){
-  return [
-    ['Overview','⌂'],['Capacity','🚚'],['Reports','📊'],['Marketing','📣'],['Projects','📋']
-  ];
-}
-function adminNav(){ return [['Data Center','🗄'],['Settings','⚙']]; }
+const NAV_ICONS={"Overview": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>", "Capacity": "<path d=\"M2 5h13v12H2z M15 9h4l3 4v4h-7 M5 17v1 M19 17v1\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>", "Reports": "<path d=\"M3 21h18M5 17v-6h3v6M11 17V6h3v11M17 17V3h3v14\"/>", "Marketing": "<path d=\"M3 10v5h4l10 5V5L7 10H3zM7 15l2 6h3M20 9l2-2M20 15l2 2\"/>", "Projects": "<rect x=\"5\" y=\"5\" width=\"14\" height=\"16\" rx=\"2\"/><path d=\"M9 5V3h6v2M9 10h6M9 14h6M9 18h4\"/>", "Data Center": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0\"/>", "Settings": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M10 3h4l.7 2.6 2 .9 2.4-1 2 3.5-1.8 1.9v2.2l1.8 1.9-2 3.5-2.4-1-2 .9L14 21h-4l-.7-2.6-2-.9-2.4 1-2-3.5 1.8-1.9v-2.2L2.9 9l2-3.5 2.4 1 2-.9z\"/>"};
+function navIcon(n){return `<svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[n]||""}</svg>`;}
+function primaryNav(){return ["Overview","Capacity","Reports","Marketing","Projects"].map(n=>[n,navIcon(n)]);}
+function adminNav(){return ["Data Center","Settings"].map(n=>[n,navIcon(n)]);}
 function renderNav(){
   $('primaryNav').innerHTML = primaryNav().map(([name,ico])=>`<button class="nav-btn ${tab===name?'active':''}" onclick="setTab('${name}')"><span class="ico">${ico}</span><span>${name}</span></button>`).join('');
   $('adminNav').innerHTML = adminNav().map(([name,ico])=>`<button class="nav-btn ${tab===name?'active':''}" onclick="setTab('${name}')"><span class="ico">${ico}</span><span>${name}</span></button>`).join('');
 }
-function setTab(next){ tab = next; render(); }
+function setTab(next){ if(next!==tab && next==='Capacity'){selectedTerminal='';selectedWeek=lastWeek();} tab=next; render(); }
+function openTerminal(code){selectedTerminal=code;selectedWeek=lastWeek();tab='Capacity';render();window.scrollTo(0,0);}
 function setReportView(v){ reportView=v; render(); }
 function setWeek(v){ selectedWeek=v; render(); }
 function setTerminal(v){ selectedTerminal=v; render(); }
@@ -213,86 +215,28 @@ function topHeader(title, subtitle, controls=''){
 function controlsOverview(){
   return `<div class="control"><select onchange="setTerminal(this.value)"><option value="">All Terminals</option>${terminals().map(t=>`<option value="${esc(t.code)}" ${selectedTerminal===t.code?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div><div class="meta-update">Last updated: ${esc(d.snapshot || 'Current')}</div>`;
 }
-function overviewPage(){
-  const week = selectedWeek || lastWeek();
-  const rec = networkRec(week) || {};
-  const prevWeeks = allWeeks();
-  const idx = prevWeeks.indexOf(week);
-  const last4 = prevWeeks.slice(Math.max(0,idx-4), idx);
-  const metricAvg = k => avg(last4.map(w=>networkRec(w)?.[k]));
-  const currentPeriod = currentRequirementPeriod();
-  const viewTerms = selectedTerminal ? terminals().filter(t=>t.code===selectedTerminal) : terminals();
-  const pool = sum(viewTerms.map(t=>t.capacity?.pool));
-  const req = sum(viewTerms.map(t=>requirementFor(t,currentPeriod)));
-  const gap = num(pool)&&num(req)?pool-req:null;
-  const shortages = viewTerms.map(t=>({t, bal:balanceFor(t,currentPeriod)})).filter(x=>num(x.bal)).sort((a,b)=>a.bal-b.bal);
-  const worst = shortages.slice(0,5);
-  const coverage = recruiterCoverage();
-  const inBalance = shortages.filter(x=>x.bal>=0).length;
-  const moderate = shortages.filter(x=>x.bal<0 && x.bal>=-29).length;
-  const major = shortages.filter(x=>x.bal<=-30).length;
-  const watchRows = worst.map(({t,bal})=>`<tr><td>${esc(terminalName(t))}</td><td class="num">${fmt(requirementFor(t,currentPeriod))}</td><td class="num">${fmt(t.capacity?.pool)}</td><td class="num ${bal<0?'neg':'pos'}">${fmt(bal)}</td><td>${esc(t.contacts?.recruiter || '—')}</td></tr>`).join('');
-  return topHeader('Operational Command Center','Overview | Network Capacity, Requirements & Balance',controlsOverview()) +
-  `<div class="cards">
-      ${card('Drivers Added', fmt(rec.added), `${weekDisplay(week)}`, 'teal', safeDelta(rec.added, metricAvg('added')))}
-      ${card('Terminations', fmt(rec.exited), `${weekDisplay(week)}`, 'red', safeDelta(rec.exited, metricAvg('exited')))}
-      ${card('Net Growth', fmt(netGrowth(rec)), `${weekDisplay(week)}`, 'green', safeDelta(netGrowth(rec), avg(last4.map(w=>netGrowth(networkRec(w)||{})))))}
-      ${card('Total Leads', fmt(rec.leads), `${weekDisplay(week)}`, 'teal', safeDelta(rec.leads, metricAvg('leads')))}
-      ${card('Applications', fmt(rec.applications), `${weekDisplay(week)}`, 'teal', safeDelta(rec.applications, metricAvg('applications')))}
-      ${card('In Process', fmt(rec.processing), `${weekDisplay(week)}`, 'teal', safeDelta(rec.processing, metricAvg('processing')))}
-   </div>
-   <div class="grid-2">
-     <section class="panel">
-       <h3>North America Terminal Footprint</h3>
-       <div class="panel-sub">Driver capacity balance based on current pool vs. ${esc(currentPeriod)} requirement plan</div>
-       <div class="split-2">
-         <div>
-           <div class="summary-list">
-             <div class="summary-row"><div class="big">Total terminals</div><div><b>${viewTerms.length}</b></div></div>
-             <div class="summary-row"><div class="big">Drivers in pool</div><div><b>${fmt(pool)}</b></div></div>
-             <div class="summary-row"><div class="big">Drivers required</div><div><b>${fmt(req)}</b></div></div>
-             <div class="summary-row"><div class="big">Network balance</div><div><b class="${gap<0?'neg':'pos'}">${fmt(gap)}</b></div></div>
-           </div>
-           <div class="legend">
-             <span><span class="dot red"></span>Major shortage (${major})</span>
-             <span><span class="dot orange"></span>Moderate shortage (${moderate})</span>
-             <span><span class="dot green"></span>In balance (${inBalance})</span>
-           </div>
-           <div class="small-note">Overview defaults to the latest reported week and the latest current requirement plan in the capacity dataset.</div>
-         </div>
-         <div>
-           ${rankPanel(worst,true)}
-         </div>
-       </div>
-     </section>
-     <section class="panel">
-       <h3>Strategic Insights</h3>
-       <div class="panel-sub">Executive signals generated from current network data</div>
-       <div class="insight-stack">
-         <div class="insight red"><strong>Major Shortages</strong><p>${worst.length?`${worst.map(x=>`${x.t.name} (${fmt(x.bal)})`).slice(0,3).join(', ')} are the largest open capacity gaps in the network.`:'No major shortage terminals are currently loaded.'}</p></div>
-         <div class="insight teal"><strong>Recruiter Coverage</strong><p>${coverage.recruiters.length} recruiters are currently assigned across ${coverage.covered} active terminal records. Current recruiter set: ${coverage.recruiters.join(', ')}.</p></div>
-         <div class="insight green"><strong>Network Momentum</strong><p>${num(rec.added)&&num(rec.exited)?`The latest reported week closed at ${fmt(netGrowth(rec))} net drivers (${fmt(rec.added)} added vs. ${fmt(rec.exited)} exited).`: 'Latest weekly recruitment summary is not available.'}</p></div>
-       </div>
-     </section>
-   </div>
-   <div class="grid-3">
-     <section class="panel chart">
-       <h3>Capacity Trend</h3>
-       <div class="panel-sub">Drivers added, terminations and net growth</div>
-       ${trendChart()}
-     </section>
-     <section class="panel">
-       <h3>Terminal Shortage Ranking</h3>
-       <div class="panel-sub">Largest driver gaps (Pool − Required)</div>
-       ${rankPanel(worst,false)}
-     </section>
-     <section class="panel">
-       <h3>Terminal Watchlist</h3>
-       <div class="panel-sub">Key terminals by current shortage</div>
-       <table><thead><tr><th>Terminal</th><th class="num">Req</th><th class="num">Pool</th><th class="num">Balance</th><th>Recruiter</th></tr></thead><tbody>${watchRows || '<tr><td colspan="5" class="muted">No terminal watchlist data available.</td></tr>'}</tbody></table>
-     </section>
-   </div>`;
+const MAP_BASE="<path d=\"M112.1,20.0 L538.7,20.0 L554.4,31.0 L561.0,24.9 L561.7,20.0 L685.4,20.0 L683.1,26.2 L672.7,36.3 L656.1,76.4 L664.1,71.7 L674.7,47.9 L691.5,29.5 L705.4,23.4 L716.4,27.4 L710.5,40.2 L726.9,64.6 L726.9,79.4 L704.0,89.3 L694.7,83.1 L688.6,63.2 L682.9,60.4 L676.9,64.9 L672.5,62.0 L667.9,75.2 L666.1,95.2 L659.2,100.4 L659.1,104.3 L623.8,113.1 L609.6,131.5 L607.3,138.1 L586.7,142.2 L582.3,145.4 L586.5,154.1 L573.3,164.1 L562.2,168.4 L550.5,178.5 L547.6,178.9 L543.5,177.0 L542.0,173.4 L549.6,149.1 L541.3,122.8 L529.2,117.3 L530.2,114.4 L525.5,113.1 L522.1,107.5 L517.3,109.2 L513.7,102.6 L475.3,84.9 L466.4,89.9 L450.1,87.1 L441.9,89.5 L431.7,85.2 L414.0,82.4 L410.8,79.9 L408.8,71.6 L405.4,71.7 L405.4,77.5 L349.5,76.4 L284.6,71.0 L224.6,62.1 L184.4,53.9 L125.8,38.8 L112.1,20.0Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M721.6,108.1 L717.2,95.9 L726.9,83.3 L726.9,107.1 L721.6,108.1Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M98.8,33.3 L97.6,27.3 L91.2,20.0 L107.0,20.0 L108.9,26.2 L116.8,35.2 L118.4,44.4 L112.9,44.9 L98.8,33.3Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M724.2,57.1 L726.4,51.3 L726.9,59.6 L724.2,57.1Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M184.4,53.9 L254.3,67.0 L315.0,74.1 L405.4,77.5 L405.4,71.7 L408.8,71.6 L410.8,79.9 L414.0,82.4 L431.7,85.2 L441.9,89.5 L450.1,87.1 L466.4,89.9 L475.3,84.9 L513.7,102.6 L517.3,109.2 L522.1,107.5 L525.5,113.1 L530.2,114.4 L529.2,117.3 L541.3,122.8 L549.6,149.1 L542.0,173.4 L543.5,177.0 L547.6,178.9 L550.5,178.5 L562.2,168.4 L573.3,164.1 L586.5,154.1 L582.3,145.4 L586.7,142.2 L607.3,138.1 L609.6,131.5 L623.8,113.1 L659.1,104.3 L659.2,100.4 L666.1,95.2 L667.9,75.2 L672.5,62.0 L676.9,64.9 L682.9,60.4 L688.6,63.2 L694.7,83.1 L707.3,93.5 L698.3,104.0 L679.1,119.9 L675.0,134.1 L677.0,142.0 L682.7,148.8 L687.4,148.0 L684.7,142.9 L688.9,145.2 L689.2,149.7 L658.8,164.4 L650.5,171.0 L666.2,164.1 L670.2,166.1 L655.7,174.5 L648.6,176.3 L648.5,174.3 L646.0,179.3 L649.5,179.2 L649.6,190.6 L643.9,204.0 L642.2,200.4 L634.9,197.2 L639.1,204.8 L642.5,206.8 L644.0,212.5 L637.5,232.6 L637.8,221.2 L630.6,216.7 L626.6,204.5 L625.7,211.5 L630.2,220.5 L622.0,219.8 L631.0,223.0 L634.6,237.2 L638.2,237.5 L645.5,257.2 L640.1,270.0 L628.4,277.0 L622.0,287.5 L616.0,289.6 L610.7,296.3 L609.8,301.7 L591.7,322.3 L587.1,332.2 L586.7,343.2 L590.6,353.3 L604.7,375.2 L605.8,381.7 L615.1,398.0 L616.8,414.0 L614.8,423.6 L611.0,426.2 L603.9,425.5 L600.7,419.3 L594.9,416.7 L575.0,388.7 L576.3,378.4 L571.4,370.6 L559.4,359.3 L554.0,357.7 L541.5,366.1 L531.9,359.3 L523.3,356.4 L508.6,359.7 L496.8,359.0 L481.5,363.6 L484.2,367.5 L484.4,373.7 L487.5,376.5 L485.1,378.6 L479.9,376.7 L475.1,379.9 L465.4,380.0 L455.0,372.5 L443.5,374.9 L433.7,371.7 L414.3,376.7 L402.3,388.1 L388.8,394.6 L381.4,401.8 L378.1,408.6 L377.9,419.1 L381.0,431.5 L375.6,431.9 L355.1,423.4 L348.9,405.4 L341.2,396.5 L330.7,376.6 L321.7,370.0 L310.8,369.6 L301.6,381.0 L290.8,375.6 L284.4,370.4 L278.2,353.4 L260.9,334.5 L238.6,331.9 L237.7,338.1 L201.8,333.0 L156.8,306.4 L158.5,303.7 L127.7,300.1 L127.4,291.9 L121.3,281.5 L116.0,278.3 L115.7,273.7 L109.0,271.3 L105.7,266.2 L94.7,261.8 L92.3,258.6 L93.0,250.0 L85.5,232.0 L81.6,208.6 L83.0,205.3 L74.2,184.0 L76.2,171.5 L72.8,161.6 L78.9,150.1 L82.4,137.4 L82.4,125.1 L90.8,112.5 L101.4,86.7 L105.5,66.6 L105.4,45.6 L107.5,43.1 L120.3,52.3 L121.6,67.7 L125.2,64.5 L127.1,39.2 L184.4,53.9Z\" fill=\"#d8e5eb\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M645.1,393.2 L646.2,396.9 L631.9,402.1 L629.9,396.8 L645.1,393.2Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M657.1,405.6 L654.2,404.2 L652.9,396.4 L645.3,390.0 L657.3,394.6 L657.1,405.6Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M656.5,429.3 L658.3,437.8 L655.0,439.2 L649.8,431.4 L643.8,428.2 L645.0,418.2 L649.3,418.0 L656.5,429.3Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M158.5,303.7 L156.8,306.4 L201.8,333.0 L237.7,338.1 L238.6,331.9 L260.9,334.5 L278.2,353.4 L284.4,370.4 L301.6,381.0 L310.8,369.6 L321.7,370.0 L330.7,376.6 L341.2,396.5 L348.9,405.4 L355.1,423.4 L375.6,431.9 L381.0,431.5 L375.4,444.6 L372.4,460.0 L245.7,460.0 L229.1,440.9 L223.5,430.8 L212.4,423.1 L210.4,419.0 L213.8,410.1 L207.3,405.6 L200.4,397.1 L198.6,386.2 L191.6,383.8 L180.1,366.3 L180.4,361.5 L172.8,336.6 L174.1,330.8 L165.9,323.2 L161.5,323.0 L155.1,317.4 L151.8,323.1 L151.5,342.2 L165.8,366.8 L166.6,372.3 L169.0,372.5 L170.0,382.6 L175.3,392.9 L182.6,402.0 L184.8,416.6 L190.6,431.3 L190.2,439.3 L196.8,440.8 L205.6,455.7 L202.4,460.0 L195.0,460.0 L193.3,452.9 L185.3,443.0 L169.9,429.3 L172.3,418.5 L171.6,410.1 L157.7,396.0 L155.6,397.6 L152.9,393.0 L145.3,387.8 L139.1,377.6 L145.7,378.6 L151.7,374.0 L153.5,367.4 L145.5,354.8 L138.6,349.0 L127.7,300.1 L158.5,303.7Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M616.6,455.3 L633.7,460.0 L589.1,460.0 L593.1,457.7 L616.6,455.3Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/><path d=\"M650.4,458.4 L654.1,460.0 L645.1,460.0 L650.4,458.4Z\" fill=\"#eaf0f3\" stroke=\"#fff\" stroke-width=\"1.4\" fill-rule=\"evenodd\"/>";
+const MAP_POINTS={"VAN": [125.5, 34.3], "SEA": [125.5, 67.1], "SUM": [125.5, 67.1], "LOS": [118.2, 278.4], "SCA": [118.2, 278.4], "HOU": [405.2, 372.5], "NOL": [475.5, 367.2], "MOB": [501.4, 354.0], "MEM": [470.7, 287.6], "CHS": [601.7, 309.0], "SAV": [588.6, 322.0], "CPK": [634.6, 239.0], "BAL": [623.1, 203.0], "PHL": [637.5, 189.5], "EWR": [646.1, 175.2], "ELW": [486.9, 189.9], "JAX": [585.4, 349.6]};
+const MAP_LABELS={VAN:[-12,-12,'end'],SEA:[-12,19,'end'],SUM:[-12,19,'end'],LOS:[-12,4,'end'],SCA:[-12,4,'end'],HOU:[-12,18,'end'],NOL:[-9,22,'end'],MOB:[11,19,'start'],MEM:[-12,-9,'end'],CHS:[13,-5,'start'],SAV:[13,12,'start'],CPK:[17,5,'start'],BAL:[17,-3,'start'],PHL:[17,-12,'start'],EWR:[13,-20,'start'],ELW:[-12,-10,'end'],JAX:[13,20,'start']};
+function mapPanel(ts,p){
+const pts=ts.map(t=>{const q=MAP_POINTS[t.code];if(!q)return '';const [x,y]=q;const [dx,dy,a]=MAP_LABELS[t.code]||[10,-8,'start'];const b=balanceFor(t,p);const color=!num(b)?'#8999a4':b<=-30?'#d85c54':b<0?'#e3a33b':'#138e77';const code=t.code==='SEA'?'SUM':t.code;return `<g class="map-terminal" tabindex="0" role="button" aria-label="${esc(t.name)}" data-code="${esc(t.code)}" onclick="openTerminal(this.dataset.code)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTerminal(this.dataset.code)}"><title>${esc(t.name)} | ${num(b)?'Balance '+fmt(b):'Data pending'}</title><path d="M${x},${y} L${x+dx*.75},${y+dy*.75}" stroke="#7d94a2" fill="none" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="5.5" fill="${color}" stroke="white" stroke-width="1.6"/><text x="${x+dx}" y="${y+dy}" text-anchor="${a}" class="map-label">${esc(code)}</text></g>`}).join('');
+return `<svg class="map-svg" viewBox="0 0 780 480" role="img" aria-label="Geographic terminal footprint">${MAP_BASE}<text x="350" y="92" fill="#8b9eaa" font-size="14" letter-spacing="3">CANADA</text><text x="270" y="260" fill="#8198a7" font-size="13" letter-spacing="2">UNITED STATES</text><text x="290" y="448" fill="#8b9eaa" font-size="13" letter-spacing="2">MEXICO</text>${pts}</svg><div class="maplegend"><span><i class="dot red"></i>30+ shortage</span><span><i class="dot orange"></i>1–29 shortage</span><span><i class="dot" style="background:#138e77"></i>In balance / surplus</span><span><i class="dot" style="background:#8999a4"></i>Not reported</span></div><div class="small-note">Approximate city locations • Select a terminal to open its profile.</div>`;
 }
+function signed(v){return num(v)?(v>0?'+':'')+fmt(v):'—'}
+function overviewPage(){
+ const week=lastWeek(), r=networkRec(week)||{}, year=isoYear(week), p=currentRequirementPeriod(), ts=terminals();
+ const ys=allWeeks().filter(w=>isoYear(w)===year&&w<=week).map(w=>networkRec(w)).filter(Boolean);
+ const adds=sum(ys.map(r=>r.added)), exits=sum(ys.map(r=>r.exited)), net=num(adds)&&num(exits)?adds-exits:null;
+ const prior=weekWindow(week,5).slice(0,-1).map(w=>networkRec(w)||{});const delta=k=>safeDelta(r[k],avg(prior.map(r=>r[k])));
+ const pool=sum(ts.map(t=>t.capacity?.pool)), matched=ts.filter(t=>num(t.capacity?.pool)&&num(requirementFor(t,p))), req=sum(matched.map(t=>requirementFor(t,p))), matchedPool=sum(matched.map(t=>t.capacity.pool)), bal=num(req)&&num(matchedPool)?matchedPool-req:null;
+ return topHeader('Operational Command Center','Overview | Network performance & capacity',`<div class="meta-update">${week?esc(weekDisplay(week)):'No reported week'}</div><span class="version-tag">V4.2</span>`)+
+ `<div class="section-kicker">${year||''} YEAR TO DATE · THROUGH ${week?isoWeekLabel(week):'—'}</div><div class="overview-ytd">${card('Drivers added',fmt(adds),`${ys.filter(r=>num(r.added)).length} reported weeks`)}${card('Terminations',fmt(exits),`${ys.filter(r=>num(r.exited)).length} reported weeks`,'red')}${card('Net growth',signed(net),'Added minus terminated',num(net)&&net<0?'red':'green')}</div>
+ <div class="section-kicker">LATEST REPORTED WEEK · ${week?isoWeekLabel(week):'—'}</div><div class="cards overview-week">${card('Drivers added',fmt(r.added),'vs prior 4 weeks','teal',delta('added'))}${card('Terminations',fmt(r.exited),'vs prior 4 weeks','red',delta('exited'))}${card('Net growth',signed(netGrowth(r)),'vs prior 4 weeks',netGrowth(r)<0?'red':'green',safeDelta(netGrowth(r),avg(prior.map(netGrowth))))}${card('Leads',fmt(r.leads),'vs prior 4 weeks','teal',delta('leads'))}${card('Applications',fmt(r.applications),'vs prior 4 weeks','teal',delta('applications'))}${card('In process',fmt(r.processing),'vs prior 4 weeks','teal',delta('processing'))}</div>
+ <section class="panel trend-hero"><h3>Capacity Trend</h3><div class="panel-sub">Last 12 calendar weeks through the latest reported week · driver movement</div>${trendChart(week,12)}</section>
+ <div class="overview-network"><section class="panel"><h3>North America Terminal Footprint</h3><div class="panel-sub">Capacity balance by terminal · ${esc(p||'No requirement plan')}</div>${mapPanel(ts,p)}</section><section class="panel network-stats"><h3>Network Capacity</h3><div class="panel-sub">Latest driver pool and requirement plan</div><div class="summary-list"><div class="summary-row"><div class="big">Total terminals</div><b>${ts.length}</b></div><div class="summary-row"><div class="big">Drivers in pool</div><b>${fmt(pool)}</b></div><div class="summary-row"><div class="big">Drivers required</div><b>${fmt(req)}</b></div><div class="summary-row"><div class="big">Capacity gap</div><b class="${bal<0?'neg':'pos'}">${num(bal)?fmt(-bal):'—'}</b></div><div class="summary-row"><div class="big">Capacity coverage</div><b>${num(req)&&req>0&&num(matchedPool)?(100*matchedPool/req).toFixed(1)+'%':'—'}</b></div><div class="summary-row"><div class="big">Assigned recruiters</div><b>${recruiterCoverage().recruiters.length}</b></div></div><div class="small-note">${matched.length} of ${ts.length} terminals have both pool and requirement data. Missing requirements are not replaced with future figures.</div><button class="secondary" style="margin-top:12px" onclick="setTab('Capacity')">Explore capacity →</button></section></div>`;
+}
+function weekWindow(end,n){if(!end)return [];const dt=new Date(end+'T00:00:00Z');return Array.from({length:n},(_,i)=>{const v=new Date(dt);v.setUTCDate(v.getUTCDate()-7*(n-1-i));return v.toISOString().slice(0,10)});}
+
 function rankPanel(worst, compact){
   const items = worst.length ? worst.map(({t,bal},i)=>{
     const width = Math.max(12, Math.round((Math.abs(bal)/Math.max(...worst.map(x=>Math.abs(x.bal)),1))*100));
@@ -300,27 +244,16 @@ function rankPanel(worst, compact){
   }).join('') : '<div class="empty">No shortage ranking available.</div>';
   return `${compact?'':'<div class="rank-list">'}${items}${compact?'<div class="small-note">Terminals shown reflect currently loaded driver pool and requirement values.</div>':''}${compact?'':'</div>'}`;
 }
-function trendChart(){
-  const weeks = allWeeks().slice(-6);
-  const recs = weeks.map(w=>networkRec(w)||{});
-  const maxVal = Math.max(1,...recs.flatMap(r=>[r.added||0,r.exited||0,Math.max(netGrowth(r)||0,0)]));
-  const width = 620, height = 210, pad = 28, chartH = 130, step = 92;
-  const linePts = recs.map((r,i)=>{
-    const v = netGrowth(r) || 0;
-    const x = pad + i*step + 23;
-    const y = pad + chartH - (v/maxVal)*chartH;
-    return `${x},${y}`;
-  }).join(' ');
-  let bars='';
-  recs.forEach((r,i)=>{
-    const x0 = pad + i*step;
-    const addH = ((r.added||0)/maxVal)*chartH;
-    const exH = ((r.exited||0)/maxVal)*chartH;
-    bars += `<rect x="${x0+12}" y="${pad+chartH-addH}" width="24" height="${addH}" rx="4" fill="#15a7cd"></rect>`;
-    bars += `<rect x="${x0+42}" y="${pad+chartH-exH}" width="24" height="${exH}" rx="4" fill="#ef6a63"></rect>`;
-    bars += `<text x="${x0+6}" y="${height-18}" font-size="11" fill="#5e7688">${esc(isoWeekLabel(weeks[i]))}</text>`;
-  });
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Weekly driver trend"><line x1="${pad}" y1="${pad+chartH}" x2="${width-12}" y2="${pad+chartH}" stroke="#dbe6ee"></line>${bars}<polyline points="${linePts}" fill="none" stroke="#123b64" stroke-width="3"></polyline>${recs.map((r,i)=>{const v=netGrowth(r)||0;const x=pad+i*step+23;const y=pad+chartH-(v/maxVal)*chartH;return `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#123b64" stroke-width="2"></circle>`}).join('')}<g font-size="12" fill="#5e7688"><text x="16" y="18">Added</text><text x="70" y="18">Terminations</text><text x="170" y="18">Net growth</text></g><rect x="0" y="8" width="10" height="10" rx="2" fill="#15a7cd"></rect><rect x="54" y="8" width="10" height="10" rx="2" fill="#ef6a63"></rect><line x1="140" y1="13" x2="160" y2="13" stroke="#123b64" stroke-width="3"></line></svg>`;
+function trendChart(end=lastWeek(),n=12){
+ const ws=weekWindow(end,n);if(!ws.length)return '<div class="empty">No weekly movement data available.</div>';
+ const rs=ws.map(w=>networkRec(w)||{}), nets=rs.map(netGrowth), W=1160,H=250,L=47,R=22,T=19,B=37,plotH=H-T-B,step=(W-L-R)/ws.length;
+ const highest=Math.max(5,...rs.flatMap(r=>[r.added,r.exited,netGrowth(r)].filter(num))), lowest=Math.min(0,...nets.filter(num));
+ const hi=Math.ceil(highest/5)*5,lo=Math.floor(lowest/5)*5;const y=v=>T+(hi-v)/(hi-lo)*plotH, x=i=>L+(i+.5)*step,zero=y(0);let grid='',bars='',line='',dots='';
+ const ticks=Math.max(5,Math.ceil((hi-lo)/6/5)*5);for(let v=lo;v<=hi;v+=ticks){grid+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e0e8ee"/><text x="${L-9}" y="${y(v)+4}" fill="#61798a" font-size="11" text-anchor="end">${v}</text>`;}
+ rs.forEach((r,i)=>{const cx=x(i),bw=Math.min(24,step*.28);for(const [k,c,offset] of [['added','#12a8cc',-bw-2],['exited','#d96560',2]]){if(!num(r[k]))continue;const v=r[k],yy=y(v);bars+=`<rect x="${cx+offset}" y="${Math.min(zero,yy)}" width="${bw}" height="${Math.max(1,Math.abs(yy-zero))}" rx="2" fill="${c}"><title>${isoWeekLabel(ws[i])}: ${k} ${v}</title></rect>`;if(v>0)bars+=`<text x="${cx+offset+bw/2}" y="${yy-5}" text-anchor="middle" font-size="10" fill="#527083">${v}</text>`;}
+ const net=nets[i];if(num(net)){line+=(i>0&&num(nets[i-1])?'L':'M')+`${cx},${y(net)} `;dots+=`<circle cx="${cx}" cy="${y(net)}" r="3.5" fill="#fff" stroke="#12334b" stroke-width="2"><title>${isoWeekLabel(ws[i])}: net ${net}</title></circle>`;}
+ bars+=`<text x="${cx}" y="${H-13}" font-size="12" font-weight="${i===rs.length-1?700:400}" text-anchor="middle" fill="#526b7c">${isoWeekLabel(ws[i])}</text>`;if(!num(r.added)&&!num(r.exited))bars+=`<text x="${cx}" y="${zero-8}" text-anchor="middle" fill="#8999a4" font-size="10">N/A</text>`;});
+ return `<div class="chartlegend"><span><i class="legend-square" style="background:#12a8cc"></i>Drivers added</span><span><i class="legend-square" style="background:#d96560"></i>Terminations</span><span><i class="legend-square" style="background:#12334b;height:3px;vertical-align:middle"></i>Net growth</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12-week driver movement chart">${grid}<line x1="${L}" y1="${zero}" x2="${W-R}" y2="${zero}" stroke="#99aab6"/>${bars}<path d="${line}" stroke="#12334b" stroke-width="2.8" fill="none" stroke-linejoin="round"/>${dots}</svg>`;
 }
 function capacityPage(){
   const week = selectedWeek || lastWeek();
@@ -329,7 +262,7 @@ function capacityPage(){
   const termList = terminals();
   const selected = selectedTerminal ? termByCode(selectedTerminal) : null;
   const controls = `<div class="control"><select onchange="setWeek(this.value)">${allWeeks().map(w=>`<option value="${w}" ${week===w?'selected':''}>${weekDisplay(w)}</option>`).join('')}</select></div><div class="control"><select onchange="setTerminal(this.value)"><option value="">All Terminals</option>${termList.map(t=>`<option value="${esc(t.code)}" ${selectedTerminal===t.code?'selected':''}>${esc(terminalName(t))}</option>`).join('')}</select></div><div class="meta-update">Latest requirement plan: ${esc(currentPeriod)}</div>`;
-  let html = topHeader('Capacity','Current pool, requirements, recruiting context and terminal intelligence',controls);
+  let html = topHeader('Capacity','Weekly recruiting & latest terminal capacity snapshot',controls);
   if(!selected){
     const rows = termList.map(t=>({
       t,
@@ -350,13 +283,13 @@ function capacityPage(){
     html += `<div class="grid-2">
       <section class="panel">
         <h3>All Terminal Capacity Table</h3>
-        <div class="panel-sub">Defaulting to all terminals. Weekly recruiting metrics are currently available at network level; table below focuses on terminal capacity and ownership.</div>
+        <div class="panel-sub">Latest pool snapshot and requirement plan, not historical weekly terminal values. Weekly recruiting metrics are currently available at network level only.</div>
         <table><thead><tr><th>Terminal</th><th>Recruiter</th><th>Terminal Mgr</th><th class="num">Pool</th><th class="num">Required</th><th class="num">Balance</th><th class="num">Q1 Need</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(terminalName(r.t))}</b></td><td>${esc(r.t.contacts?.recruiter||'—')}</td><td>${esc(r.t.contacts?.terminal_manager||'—')}</td><td class="num">${fmt(r.t.capacity?.pool)}</td><td class="num">${fmt(r.req)}</td><td class="num ${r.bal<0?'neg':'pos'}">${fmt(r.bal)}</td><td class="num">${fmt(requirementFor(r.t,'2027-Q1'))}</td></tr>`).join('')}</tbody></table>
       </section>
       <section class="panel">
-        <h3>Network Watchouts</h3>
-        <div class="panel-sub">Where capacity pressure is most acute</div>
-        ${rankPanel(rows.slice(0,7),false)}
+        <h3>North America Terminals</h3>
+        <div class="panel-sub">Select a location to open its terminal profile</div>
+        ${mapPanel(termList,currentPeriod)}
         <div class="small-note">Jacksonville has been set to a Q1 requirement of 3 drivers based on your update.</div>
       </section>
     </div>`;
@@ -366,7 +299,7 @@ function capacityPage(){
     html += `<div class="terminal-hero">
       <section class="panel">
         <h3>${esc(selected.name)} Capacity Snapshot</h3>
-        <div class="panel-sub">${esc(selected.code)} | Default network week ${esc(weekDisplay(week))}</div>
+        <div class="panel-sub">${esc(selected.code)} | Latest pool snapshot | selected reporting week ${esc(weekDisplay(week))}</div>
         <div class="terminal-grid">
           <div class="mini-card"><div class="k">Driver Pool</div><div class="v">${fmt(selected.capacity?.pool)}</div></div>
           <div class="mini-card"><div class="k">Required</div><div class="v">${fmt(requirementFor(selected,currentPeriod))}</div></div>
@@ -388,15 +321,15 @@ function capacityPage(){
           </div></div>
           <div class="panel tight"><h3 style="font-size:15px">Lane / Value Highlights</h3>
             <div>${(p.lanes||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('') || '<span class="muted">Awaiting lane list.</span>'}</div>
-            <div style="margin-top:10px">${(p.value_propositions||[]).slice(0,8).map(x=>`<span class="pill">${esc(x)}</span>`).join('') || '<span class="muted">Awaiting value proposition list.</span>'}</div>
+            <div style="margin-top:10px">${(p.value_propositions||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('') || '<span class="muted">Awaiting value proposition list.</span>'}</div>
             <div class="small-note">${esc(p.notes || 'Additional terminal notes pending.')}</div>
           </div>
         </div>
       </section>
       <section class="panel">
         <h3>Terminal Intelligence</h3>
-        <div class="panel-sub">Visual reference and local operating context</div>
-        ${profileImage(selected)}
+        <div class="panel-sub">Source reference and local operating context</div>
+        ${profileImage(selected)}<div style="margin-top:14px"><h3>Market Insight</h3><div class="small-note">${esc(selected.market_insight || "No verified terminal-specific market intelligence loaded. Competitor rates and SONAR benchmarks pending.")}</div></div>
         <div class="small-note">Terminal-level weekly recruiting metrics are not yet loaded in the source dataset. Once supplied, this view can show weekly added, exits, leads, applications, and processing for ${esc(selected.name)} specifically.</div>
       </section>
     </div>`;
@@ -404,17 +337,17 @@ function capacityPage(){
   return html;
 }
 function reportsPage(){
-  const controls = `<div class="control"><select onchange="setReportView(this.value)"><option value="Bowler" ${reportView==='Bowler'?'selected':''}>Bowler</option><option value="Weekly" ${reportView==='Weekly'?'selected':''}>Weekly</option></select></div><button class="secondary" onclick="window.print()">Print / PDF</button>`;
+  const controls = `<div class="control"><select onchange="setReportView(this.value)"><option value="Bowler" ${reportView==='Bowler'?'selected':''}>Bowler</option><option value="Weekly" ${reportView==='Weekly'?'selected':''}>Weekly</option></select></div>${reportView==='Weekly'?`<select onchange="setWeek(this.value)">${allWeeks().map(w=>`<option value="${w}" ${w===(selectedWeek||lastWeek())?'selected':''}>${weekDisplay(w)}</option>`).join('')}</select>`:''}<button class="secondary" onclick="window.print()">Print / PDF</button>`;
   let html = topHeader('Reports','Bowler and weekly reporting views',controls);
   html += reportView === 'Bowler' ? bowlerReport() : weeklyReport();
   return html;
 }
 function bowlerReport(){
-  const weeks = allWeeks().filter(w=>w.startsWith('2026-'));
+  const weeks = allWeeks().filter(w=>isoYear(w)===isoYear(lastWeek()));
   const current = weeks[weeks.length-1];
   const recs = weeks.map(w=>networkRec(w)||{});
   const total = key => sum(recs.map(r=>r[key]));
-  const pyWeeks = allWeeks().filter(w=>w.startsWith('2025-')).slice(0,weeks.length);
+  const pyWeeks = allWeeks().filter(w=>isoYear(w)===isoYear(lastWeek())-1).slice(0,weeks.length);
   const pyTotal = key => sum(pyWeeks.map(w=>networkRec(w)?.[key]));
   const latestGapEstimate = [...recs].reverse().map(r=>r.gap_estimate).find(v=>num(v));
   const latestGapReported = [...recs].reverse().map(r=>r.gap_reported).find(v=>num(v));
