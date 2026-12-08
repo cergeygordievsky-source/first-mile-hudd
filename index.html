@@ -1,13 +1,553 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Mile Command Center</title><style>
-*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;background:#edf3f8;color:#102d46}aside{position:fixed;inset:0 auto 0 0;width:225px;background:#092c46;color:white;padding:24px 16px;display:flex;flex-direction:column;gap:9px}aside h2{margin:0;font-size:21px}aside small{color:#a9c9dc;letter-spacing:.8px;margin:4px 0 22px}aside button{background:transparent;color:white;border:0;text-align:left;padding:13px;border-radius:6px;font-weight:600}aside button.active,aside button:hover{background:#007da2}aside .foot{margin-top:auto;color:#a9c9dc;font-size:12px}main{margin-left:225px;padding:25px;max-width:1800px}h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px}p{line-height:1.5}button,select,input,textarea{font:inherit;border:1px solid #cbdce8;border-radius:6px;padding:9px 12px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#008bb5;color:white;border-color:#008bb5}button.link{border:0;padding:0;background:transparent;color:#007da2;text-decoration:underline;font-weight:600}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}.muted{color:#637c90;font-size:12px}.note{background:#fff4d9;border:1px solid #ebdfbd;padding:10px 13px;border-radius:6px;margin:12px 0}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:14px 0}.card,.panel{background:white;border:1px solid #d8e5ee;border-radius:8px;padding:17px;min-width:0}.card strong{display:block;font-size:30px;color:#009bc4;margin:9px 0 4px}.card strong.red{color:#cc5a47}.card strong.green{color:#00866b}.panel{margin:12px 0}.split{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;white-space:nowrap;border-bottom:1px solid #e0e9f0;padding:10px}th{background:#e6f0f6}tr:nth-child(even){background:#f8fbfd}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.red{color:#cc5a47}.green{color:#00866b}.bartrack{background:#e6eef4;border-radius:3px;height:13px;overflow:hidden}.bar{background:#15a7cd;height:100%}.line{display:grid;grid-template-columns:95px 1fr 66px;gap:8px;align-items:center;margin:10px 0}.pill{display:inline-block;padding:5px 9px;background:#e7f4fa;border-radius:5px;margin:3px;font-size:12px}.profileimg{width:100%;border-radius:6px}textarea{width:100%;min-height:110px}input[type=file]{max-width:100%}svg{width:100%;height:auto}a{color:#007da2}#status{float:right;font-size:12px;color:#637c90}.sub button.active{background:#008bb5;color:white}details{margin:10px 0} @media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){aside{position:static;width:auto;display:flex;flex-direction:row;flex-wrap:wrap;padding:10px}aside small,aside .foot{display:none}aside h2{width:100%}main{margin:0;padding:12px}.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}@media print{aside,.toolbar,.note,#status{display:none}main{margin:0;padding:0}.panel,.card{break-inside:avoid}}
-</style><aside><h2>✦ MAERSK</h2><small>FIRST MILE COMMAND CENTER</small><div id="nav"></div><div class="foot">NORTH AMERICA<br>Multi-Carrier Procurement · V3.1.2</div></aside><main><span id="status"></span><div class="muted">FIRST MILE / MULTI-CARRIER</div><div id="app">Loading…</div></main><script type="application/json" id="preview-data">null</script><script>
-const preview=location.protocol==='file:'; let d=null,revision='',key='',tab='Capacity',report='Bowler',terminal='',period='2026-W50',week='',year='2026',pending=null; const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:1}),sum=a=>{let b=a.filter(x=>typeof x==='number');return b.length?b.reduce((s,v)=>s+v,0):null},gap=(a,b)=>a==null||b==null?null:b-a, card=(n,v,s='',cls='')=>`<div class="card"><div>${esc(n)}</div><strong class="${cls}">${esc(v)}</strong><div class="muted">${esc(s)}</div></div>`,panel=(n,s)=>`<section class="panel"><h2>${esc(n)}</h2>${s}</section>`,table=(h,r)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${r.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,opts=(arr,val)=>arr.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join(''),pill=x=>`<span class="pill">${esc(x)}</span>`,safeimg=x=>typeof x==='string'&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x)?`<img class="profileimg" src="${x}" alt="Supplied terminal reference">`:'', metrics=['added','exited','leads','applications','processing'];
-function weeks(){return [...new Set(d.recruitment.map(x=>x.week))].sort()} function weekList(y){let a=new Date(Date.UTC(+y,0,4));a.setUTCDate(a.getUTCDate()-((a.getUTCDay()+6)%7));let b=new Date(Date.UTC(+y+1,0,4));b.setUTCDate(b.getUTCDate()-((b.getUTCDay()+6)%7));let r=[];while(a<b){r.push(a.toISOString().slice(0,10));a.setUTCDate(a.getUTCDate()+7)}return r} function rec(t,w){return d.recruitment.filter(x=>(!t||x.terminal===t)&&x.week===w)} function metric(t,w,k){let rows=rec(t,w);if(!t&&rows.some(x=>x.terminal==='NAM'))rows=rows.filter(x=>x.terminal==='NAM');return sum(rows.map(x=>x[k]))} function cov(ts,p){const matched=ts.filter(t=>t.capacity.pool!=null&&t.capacity.requirements[p]!=null);return {pool:sum(ts.map(t=>t.capacity.pool)),required:sum(ts.map(t=>t.capacity.requirements[p])),gap:sum(matched.map(t=>gap(t.capacity.pool,t.capacity.requirements[p]))),matched:matched.length,matchedPool:sum(matched.map(t=>t.capacity.pool)),matchedReq:sum(matched.map(t=>t.capacity.requirements[p]))}} function go(t){tab=t;terminal='';draw()}function choose(t){terminal=t;draw()}function periodChange(v){period=v;draw()}function weekChange(v){week=v;draw()}function reportChange(v){report=v;draw()}function yearChange(v){year=v;draw()}
-function draw(){if(!d)return; $('nav').innerHTML=['Capacity','Reports','Marketing','Projects','Data Center','Settings'].map(t=>`<button style="width:100%" class="${tab===t?'active':''}" onclick="go('${t}')">${({Capacity:'▦',Reports:'▤',Marketing:'◈',Projects:'▣','Data Center':'▥',Settings:'⚙'})[t]} &nbsp; ${t}</button>`).join(''); $('status').textContent=preview?'PRIVATE LOCAL PREVIEW': 'Protected server'; let s=`<h1>${esc(tab==='Capacity'?(terminal?'Terminal profile':'Capacity overview'):tab)}</h1><div class="muted">${esc(d.label)} · ${esc(d.snapshot)}</div>`;if(tab==='Capacity')s+=capacity();if(tab==='Reports')s+=reports();if(tab==='Marketing')s+=marketing();if(tab==='Projects')s+=projects();if(tab==='Data Center')s+=dataCenter();if(tab==='Settings')s+=settings();$('app').innerHTML=s}
-function capacity(){let ts=terminal?d.terminals.filter(t=>t.code===terminal):d.terminals,c=cov(ts,period),r=metrics.map(k=>metric(terminal,week,k)),n=r[0]==null||r[1]==null?null:r[0]-r[1];let s=`<div class="toolbar">${terminal?'<button onclick="choose(\'\')">← All terminals</button>':''}<label>Requirement <select onchange="periodChange(this.value)">${opts(d.periods,period)}</select></label><label>Recruitment week <select onchange="weekChange(this.value)">${opts(weeks().length?weeks():[''],week)}</select></label></div><div class="cards">${card('Driver pool',fmt(c.pool),`${ts.filter(t=>t.capacity.pool!=null).length}/${ts.length} reported`)}${card('Required drivers',fmt(c.required),`${ts.filter(t=>t.capacity.requirements[period]!=null).length}/${ts.length} reported`)}${card('Capacity gap',fmt(c.gap),`${c.matched} matched locations`,'red')}${card('Coverage',c.matchedReq?fmt(c.matchedPool/c.matchedReq*100)+'%':'—','Matched locations')}${card('Projected starts',r[4]==null?'—':fmt(Math.round(r[4]*d.conversion/100)),`${d.conversion}% planning assumption`)}${card('Recruited',fmt(r[0]))}${card('Terminated',fmt(r[1]))}${card('Net growth',fmt(n),'','green')}${card('Leads / applications',fmt(r[2])+' / '+fmt(r[3]))}${card('Processing',fmt(r[4]),'Selected week snapshot')}</div>`; if(weeks().length&&!terminal)s+='<p class="muted">Recruitment KPIs use national Bowler records; terminal breakdown not supplied.</p>';if(!weeks().length)s+='<div class="note">Awaiting verified Bowler and recruitment data. Missing values are not zeros.</div>'; if(terminal){let t=ts[0],p=t.profile||{},contacts=t.contacts||{};s+=panel(t.name+' · '+t.code,`<div class="cards">${card('Weekly pay',p.weekly_pay||'—')}${card('Typical volume',p.volume||'—')}${card('Freight',p.freight||'—')}</div><div class="split"><div><h3>Contacts</h3>${Object.entries(contacts).map(([k,v])=>`<p><b>${esc(k.replaceAll('_',' '))}:</b> ${esc(v)}</p>`).join('')}<h3>Rate reference (not official Schedule B)</h3><p>${esc(p.illustrative_rates||'Pending')}</p><h3>Driver value proposition</h3>${(p.value_propositions||[]).map(pill).join('')||'Pending'}<p>${esc(p.notes||'')}</p><h3>Typical lanes</h3>${(p.lanes||[]).map(pill).join('')||'Pending'}</div><div>${safeimg(p.image)||'<p class="muted">Lane map pending.</p>'}</div></div>`)}else{s+=panel('Terminal capacity & recruitment',table(['Terminal','Recruiter','Pool','Required','Gap','Added','Exited','Leads','Apps','Processing'],ts.map(t=>[`<button class="link" data-code="${esc(t.code)}" onclick="choose(this.dataset.code)">${esc(t.name)} · ${esc(t.code)}</button>`,esc(t.contacts?.recruiter||'—'),fmt(t.capacity.pool),fmt(t.capacity.requirements[period]),fmt(gap(t.capacity.pool,t.capacity.requirements[period])),...metrics.map(k=>fmt(metric(t.code,week,k)))])))}let max=Math.max(1,...d.periods.map(p=>cov(ts,p).required||0));s+=`<div class="split">${panel('Future requirements',d.periods.map(p=>{let x=cov(ts,p);return `<div class="line"><b>${esc(p)}</b><div class="bartrack"><div class="bar" style="width:${(x.required||0)/max*100}%"></div></div><b>${fmt(x.required)}</b></div>`}).join('')+'<p class="muted">Static requirement comparison; not a forecast of future active drivers.</p>')}${panel('Capacity plan by period',table(['Period','Required','Gap','Reported'],d.periods.map(p=>{let x=cov(ts,p);return [esc(p),fmt(x.required),fmt(x.gap),x.matched+'/'+ts.length]})))}</div>`;return s+panel('Coverage & source notes',(d.notes||[]).map(x=>`<p>${esc(x)}</p>`).join(''))}
-function reports(){let ws=weekList(year), selected=ws.includes(week)?week:ws.filter(w=>weeks().includes(w)).at(-1)||ws[0], prior=Array.from({length:4},(_,i)=>{let x=new Date(selected+'T00:00:00Z');x.setUTCDate(x.getUTCDate()-7*(4-i));return x.toISOString().slice(0,10)}), names={added:'Driver recruitment',exited:'Driver termination',gap_estimate:'Estimated capacity gap',gap_reported:'Reported capacity gap',leads:'Driver leads',applications:'Driver applications',processing:'Drivers processing'}, keys=['added','exited','gap_estimate','gap_reported','leads','applications','processing'], notes=(d.bowler_notes||[]).map(x=>`<p>${esc(x)}</p>`).join('');let s=`<div class="toolbar sub"><button class="${report==='Bowler'?'active':''}" onclick="reportChange('Bowler')">Bowler</button><button class="${report==='Weekly'?'active':''}" onclick="reportChange('Weekly')">Weekly · Volume Meeting Summary</button><select onchange="yearChange(this.value)">${opts(['2025','2026','2027'],year)}</select><button onclick="print()">Print / PDF</button></div>`;let agg=k=>['gap_estimate','gap_reported','processing'].includes(k)?ws.map(w=>metric('',w,k)).filter(v=>v!=null).at(-1):sum(ws.map(w=>metric('',w,k)));if(report==='Bowler'){let last=ws.filter(w=>weeks().includes(w)).at(-1), idx=ws.indexOf(last), py=weekList(String(+year-1)).slice(0,idx+1), pySum=k=>sum(py.map(w=>metric('',w,k)));s+=`<div class="cards">${card('Recruited YTD',fmt(agg('added')),'Prior year same weeks: '+fmt(pySum('added')))}${card('Terminated YTD',fmt(agg('exited')),'Prior year same weeks: '+fmt(pySum('exited')))}${card('Net growth',agg('added')==null||agg('exited')==null?'—':fmt(agg('added')-agg('exited')))}${card('Estimated gap',fmt(agg('gap_estimate')),'Reconstructed')}${card('Reported gap',fmt(agg('gap_reported')),'Source Bowler')}</div>`;s+=panel('Annual KPI Bowler · '+year,table(['KPI','Total / latest',...ws.map((w,i)=>'W'+(i+1))],keys.map(k=>[names[k],fmt(agg(k)),...ws.map(w=>fmt(metric('',w,k)))])));let max=Math.max(1,...ws.flatMap(w=>['added','exited'].map(k=>metric('',w,k)||0)));s+=panel('Weekly driver movement',`<div class="muted">Blue: recruited · Red: terminated</div><svg viewBox="0 0 1060 200" role="img" aria-label="Weekly recruitment and termination chart">${ws.map((w,i)=>['added','exited'].map((k,j)=>{let v=metric('',w,k);return v==null?'':`<rect x="${15+i*19+j*8}" y="${165-v/max*145}" width="7" height="${v/max*145}" fill="${j?'#cc5a47':'#009fc8'}"><title>W${i+1}: ${names[k]} ${v}</title></rect>`}).join('')+(i%4===0?`<text x="${15+i*19}" y="185" font-size="10">W${i+1}</text>`:'')).join('')}</svg>`);return s+panel('Source & data quality',notes||'Awaiting Bowler data.')}function avg(k){let a=prior.map(w=>metric('',w,k));return a.every(v=>v!=null)?sum(a)/4:null}function delta(k){let a=avg(k),v=metric('',selected,k);return a==null||v==null||a===0?'—':fmt((v-a)/a*100)+'%'}function net(w){let a=metric('',w,'added'),b=metric('',w,'exited');return a==null||b==null?null:a-b}let pn=prior.map(net),na=pn.every(v=>v!=null)?sum(pn)/4:null,nv=net(selected);s+=`<div class="toolbar"><label>Week <select onchange="weekChange(this.value)">${opts(ws,selected)}</select></label></div>`;s+=panel('Condensed Bowler',table(['KPI',...prior,selected],keys.slice(0,4).map(k=>[names[k],...[...prior,selected].map(w=>fmt(metric('',w,k)))])));s+=`<div class="cards">${card('Driver recruitment',fmt(metric('',selected,'added')),'Prior 4W avg '+fmt(avg('added'))+' · '+delta('added'))}${card('Driver termination',fmt(metric('',selected,'exited')),'Prior 4W avg '+fmt(avg('exited'))+' · '+delta('exited'))}${card('Estimated capacity gap',fmt(metric('',selected,'gap_estimate')),'Net growth '+fmt(nv)+' · Prior 4W avg '+fmt(na))}</div>`;return s+panel('Recruitment engine performance',table(['Metric','Selected week','Prior 4W average','Change'],keys.slice(4).map(k=>[names[k],fmt(metric('',selected,k)),fmt(avg(k)),delta(k)])))+panel('Business updates',(d.updates||[]).filter(x=>x.week===selected).map(x=>`<p>${esc(x.text)}</p>`).join('')||'<p class="muted">No updates supplied for this week.</p>')+panel('Source notes',notes||'No notes supplied.')}
-function marketing(){return `<div class="cards">${card('Spend',fmt(sum(d.marketing.map(x=>x.spend))))}${card('Leads',fmt(sum(d.marketing.map(x=>x.leads))))}${card('Open invoices',fmt(sum(d.marketing.map(x=>x.invoices))))}</div>`+panel('Campaign performance',table(['Platform','Campaign','Start','End','Spend','Leads','Cost / lead','Open invoices'],d.marketing.map(x=>[esc(x.platform),esc(x.campaign),esc(x.start),esc(x.end),fmt(x.spend),fmt(x.leads),x.leads?fmt(x.spend/x.leads):'—',fmt(x.invoices)]))+(d.marketing.length?'':'<p class="muted">Awaiting marketing data.</p>'))}
-function projects(){return d.projects.map(x=>panel(x.name,`<p>${pill(x.status)} Owner: ${esc(x.owner||'Pending')}</p><p>${esc(x.update||'No update provided.')}</p><p><b>Next:</b> ${esc(x.next||'Pending')}</p>`)).join('')||panel('Project portfolio','No projects supplied.')}
-function dataCenter(){return panel('Administrator access',preview?'Local preview — imports affect this browser session only.':`<button onclick="unlock()">${key?'Change administrator key':'Unlock editing'}</button> <button onclick="key='';draw()">Lock editing</button> <span class="muted">${key?'Editing unlocked':'Read only'}</span>`)+panel('Consolidated V3 data import',`<p>Export a backup first. Select a validated V3 JSON package prepared from your source reports. This replaces the full current dataset; merge future updates against the latest export.</p><input type="file" accept=".json,application/json" onchange="stage(this.files[0])"><div id="review"></div><div class="toolbar"><button onclick="download()">Export current dataset</button><button class="primary" onclick="applyImport()">Apply reviewed import</button></div><p id="msg" class="muted"></p>`)}function settings(){return panel('Configuration',`<p>Conversion assumption: <b>${fmt(d.conversion)}%</b></p><p>Viewer access: ${preview?'Local file only':'Shared viewer password (Render Environment)'}</p><p>Administrator access: separate ADMIN_KEY.</p><p>Change configuration through a reviewed V3 import. Corporate SSO and per-user roles are not implemented.</p>`)}
-async function load(){if(preview){d=JSON.parse(document.getElementById('preview-data').textContent)}else{let r=await fetch('/api/data',{cache:'no-store'});if(!r.ok)throw Error('Server returned '+r.status);revision=r.headers.get('X-Revision');d=await r.json()}if(!d || d.schema!==3 || !['terminals','recruitment','marketing','projects','updates','periods'].every(k=>Array.isArray(d[k])) || !d.periods.length) throw Error('Dashboard data format is incompatible. Deploy the V3 server.py and v3-seed.json together with index.html, then reload. No data was changed.');if(!d.periods.includes(period))period=d.periods[0];if(!week)week=weeks().at(-1)||'';draw()}async function unlock(){let k=prompt('Enter your Render ADMIN_KEY (not viewer password)');if(!k)return;let r=await fetch('/api/admin',{method:'POST',headers:{'X-Admin-Key':k}});if(r.ok){key=k;draw()}else alert('Administrator key not accepted.')}async function stage(f){pending=null;if(!f)return;try{let x=JSON.parse(await f.text());if(x.schema!==3||!['terminals','recruitment','marketing','projects','updates','periods'].every(k=>Array.isArray(x[k]))||!x.terminals.every(t=>t.code&&t.capacity&&t.capacity.requirements))throw Error('Invalid V3 structure');pending=x;$('review').textContent=`Ready for review: ${x.terminals.length} terminals, ${x.recruitment.length} recruitment records, ${x.marketing.length} campaigns, ${x.projects.length} projects. ${x.label}`;}catch(e){$('review').textContent=e.message}}async function applyImport(){if(!pending)return alert('Select a V3 JSON file first.');if(!confirm('Replace current V3 dataset with reviewed import?'))return;if(preview){d=pending;pending=null;draw();return}if(!key)return alert('Unlock editing first.');let r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key,'X-Revision':revision},body:JSON.stringify(pending)});if(!r.ok)return alert(await r.text());pending=null;await load();alert('Saved to shared storage.')}function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='first-mile-v3-export.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}load().catch(e=>$('app').textContent=e.message);if(!preview)setInterval(()=>{if(!pending&&tab!=='Data Center'&&!document.hidden)load().catch(()=>{})},30000);
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>First Mile Command Center</title>
+  <style>
+    :root{
+      --nav:#062844;
+      --nav-accent:#12a8d4;
+      --bg:#edf3f8;
+      --card:#ffffff;
+      --text:#102d46;
+      --muted:#5e7688;
+      --line:#d7e4ee;
+      --soft:#f6fafc;
+      --green:#11a95a;
+      --red:#d9534f;
+      --orange:#f4a529;
+      --teal:#0fa7c8;
+      --shadow:0 6px 22px rgba(9,37,66,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+    .layout{display:flex;min-height:100vh}
+    aside{width:220px;flex:0 0 220px;background:var(--nav);color:#fff;padding:18px 14px 18px;display:flex;flex-direction:column;gap:10px;position:fixed;inset:0 auto 0 0}
+    .brand{display:flex;gap:12px;align-items:flex-start;padding:8px 8px 18px}
+    .brand-badge{width:36px;height:36px;border-radius:8px;background:#19b6df;display:grid;place-items:center;font-size:18px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+    .brand h1{font-size:14px;letter-spacing:.4px;margin:3px 0 0 0}
+    .brand small{display:block;font-size:11px;line-height:1.25;color:#b6d1e1;margin-top:8px;letter-spacing:.6px}
+    .nav-group{display:flex;flex-direction:column;gap:8px}
+    .nav-divider{height:1px;background:rgba(255,255,255,.14);margin:12px 8px 6px}
+    .nav-btn{appearance:none;border:0;background:transparent;color:#fff;padding:13px 14px;border-radius:12px;text-align:left;font-weight:600;font-size:15px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:.15s}
+    .nav-btn:hover,.nav-btn.active{background:linear-gradient(180deg,#18afda,#1198c0)}
+    .nav-btn .ico{font-size:18px;width:22px;text-align:center;opacity:.95}
+    .aside-foot{margin-top:auto;padding:10px 8px 4px;color:#b6d1e1;font-size:11px;line-height:1.45}
+    main{margin-left:220px;flex:1;min-width:0;padding:22px 22px 40px}
+    .topline{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+    .eyebrow{color:var(--muted);font-size:13px;letter-spacing:.3px;text-transform:uppercase}
+    h2.page-title{margin:2px 0 4px;font-size:28px;line-height:1.1}
+    .page-subtitle{font-size:14px;color:var(--muted);margin-bottom:8px}
+    .top-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .chip-select, button, input, textarea, select{font:inherit}
+    .chip-select, .control, select, input[type=text], textarea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text)}
+    .control{display:flex;align-items:center;gap:8px}
+    .control select{border:0;padding:0;background:transparent}
+    button.primary{background:#0e9cc5;border:1px solid #0e9cc5;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    button.secondary{background:#fff;border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    button.textbtn{background:transparent;border:0;color:#0e9cc5;padding:0;cursor:pointer;font-weight:700}
+    .meta-update{font-size:13px;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:18px 0}
+    .metric-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+    .metric-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .metric-label{font-size:12px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;color:#21425c}
+    .metric-value{font-size:31px;font-weight:800;line-height:1}
+    .metric-value.red{color:var(--red)} .metric-value.green{color:var(--green)} .metric-value.teal{color:#0d7dc8}
+    .metric-delta{font-size:12px;background:#eaf7ee;color:#12884d;border-radius:999px;padding:4px 8px;font-weight:700;white-space:nowrap}
+    .metric-delta.down{background:#fff1f1;color:var(--red)}
+    .metric-note{font-size:12px;color:var(--muted);margin-top:6px}
+    .grid-2{display:grid;grid-template-columns:1.45fr .85fr;gap:16px;margin-top:8px}
+    .grid-3{display:grid;grid-template-columns:1.15fr .95fr .9fr;gap:16px;margin-top:16px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
+    .panel h3{margin:0 0 2px;font-size:18px}
+    .panel-sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+    .panel.tight{padding:14px 16px}
+    .insight-stack{display:flex;flex-direction:column;gap:12px}
+    .insight{border:1px solid var(--line);border-left-width:4px;border-radius:14px;padding:14px;background:#fff}
+    .insight.red{border-left-color:var(--red)} .insight.teal{border-left-color:var(--teal)} .insight.green{border-left-color:var(--green)}
+    .insight strong{display:block;margin-bottom:6px;font-size:15px}
+    .insight p{margin:0;color:#2b495f;line-height:1.45}
+    .summary-list{display:grid;gap:10px}
+    .summary-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid #ecf2f6}
+    .summary-row:last-child{border-bottom:0}
+    .summary-row .big{font-size:14px;font-weight:700}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+    .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+    .dot.red{background:#ef6a63}.dot.orange{background:#f6b23c}.dot.green{background:#16b26e}
+    .rank-list{display:grid;gap:10px;margin-top:4px}
+    .rank-row{display:grid;grid-template-columns:28px 50px 1fr 58px;gap:10px;align-items:center}
+    .rank-badge{width:28px;height:28px;border-radius:999px;background:#eef3f7;color:#2d495f;display:grid;place-items:center;font-weight:700}
+    .track{height:16px;background:#f1f5f8;border-radius:999px;overflow:hidden}
+    .bar.red{height:100%;background:linear-gradient(90deg,#f48a7e,#ef5f58)}
+    .bar.teal{height:100%;background:linear-gradient(90deg,#63cfe5,#15a7cd)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:11px 10px;border-bottom:1px solid #edf2f6;text-align:left;vertical-align:top;font-size:13px}
+    th{font-size:12px;text-transform:uppercase;letter-spacing:.35px;color:#50697c;background:#f7fafc}
+    td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+    tr:hover td{background:#fbfdff}
+    .pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}.muted{color:var(--muted)}
+    .pill{display:inline-block;background:#eef8fb;color:#1f6077;border:1px solid #d9eef4;border-radius:999px;padding:5px 9px;font-size:12px;margin:0 6px 6px 0}
+    .small-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
+    .capacity-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .inline-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .section-title{font-size:22px;margin:0 0 4px}
+    .section-sub{font-size:13px;color:var(--muted)}
+    .terminal-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+    .terminal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+    .mini-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+    .mini-card .k{font-size:12px;text-transform:uppercase;color:#50697c;font-weight:800;margin-bottom:6px}
+    .mini-card .v{font-size:27px;font-weight:800}
+    .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+    .contact-item{background:#f7fbfd;border:1px solid #e5eef5;border-radius:14px;padding:12px}
+    .contact-item b{display:block;font-size:12px;text-transform:uppercase;color:#587488;margin-bottom:4px}
+    .profile-image{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+    .split-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+    .msg{font-size:12px;color:var(--muted);margin-top:8px}
+    input[type=file]{max-width:100%}
+    textarea{width:100%;min-height:110px}
+    .empty{padding:22px;border:1px dashed #d7e5ef;border-radius:14px;background:#fbfdff;color:#60788a}
+    .chart svg{width:100%;height:auto;display:block}
+    @media (max-width:1400px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2,.grid-3,.terminal-hero,.split-2{grid-template-columns:1fr}.terminal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:900px){aside{position:static;width:100%;flex:0 0 auto}.layout{display:block}main{margin-left:0;padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-grid{grid-template-columns:1fr}.terminal-grid{grid-template-columns:1fr}}
+    @media print{aside,.top-controls,.capacity-toolbar,.admin-actions,.msg{display:none!important}main{margin:0;padding:0}.panel,.metric-card{box-shadow:none}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <div class="brand-badge">✦</div>
+      <div>
+        <h1>MAERSK</h1>
+        <small>FIRST MILE<br>COMMAND CENTER</small>
+      </div>
+    </div>
+    <div id="primaryNav" class="nav-group"></div>
+    <div class="nav-divider"></div>
+    <div id="adminNav" class="nav-group"></div>
+    <div class="aside-foot">North America<br>Multi-Carrier Procurement</div>
+  </aside>
+  <main>
+    <div id="app">Loading…</div>
+  </main>
+</div>
+<script type="application/json" id="preview-data">null</script>
+<script>
+const preview = location.protocol === 'file:';
+let d = null, revision = '', adminKey = '', pending = null;
+let tab = 'Overview', reportView = 'Bowler';
+let selectedTerminal = '';
+let selectedWeek = '';
+const $ = id => document.getElementById(id);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = x => typeof x === 'number' && !Number.isNaN(x);
+const fmt = x => x == null || x === '' ? '—' : Number(x).toLocaleString('en-US');
+const sum = arr => { const vals = arr.filter(v => typeof v === 'number' && !Number.isNaN(v)); return vals.length ? vals.reduce((a,b)=>a+b,0) : null; };
+const avg = arr => { const vals = arr.filter(v => typeof v === 'number' && !Number.isNaN(v)); return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null; };
+const sortUnique = arr => [...new Set(arr)].sort();
+function isoWeekLabel(dateStr){
+  const d = new Date(dateStr+'T00:00:00');
+  const temp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = temp.getUTCDay() || 7;
+  temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(temp.getUTCFullYear(),0,1));
+  const weekNo = Math.ceil((((temp - yearStart)/86400000)+1)/7);
+  return `W${weekNo}`;
+}
+function niceDate(dateStr){
+  const d = new Date(dateStr+'T00:00:00');
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function weekDisplay(dateStr){ return `${isoWeekLabel(dateStr)} · ${niceDate(dateStr)}`; }
+function allWeeks(){ return sortUnique((d.recruitment||[]).map(r=>r.week)); }
+function lastWeek(){ const w = allWeeks(); return w[w.length-1] || ''; }
+function periods(){ return Array.isArray(d.periods) ? d.periods : []; }
+function currentRequirementPeriod(){ return periods()[0] || ''; }
+function periodLabel(p){ if(!p) return '—'; return p.replace('2026-','').replace('2027-','2027 ').replace('W','W').replace('Q','Q'); }
+function networkRec(week){ return (d.recruitment||[]).find(r=>r.terminal==='NAM' && r.week===week) || null; }
+function terminals(){ return Array.isArray(d.terminals)?d.terminals:[]; }
+function termByCode(code){ return terminals().find(t=>t.code===code); }
+function requirementFor(t, period){
+  const reqs = t?.capacity?.requirements || {};
+  if(period && num(reqs[period])) return reqs[period];
+  const first = Object.values(reqs).find(v => num(v));
+  return typeof first === 'number' ? first : null;
+}
+function balanceFor(t, period){
+  const pool = t?.capacity?.pool;
+  const req = requirementFor(t, period);
+  return num(pool) && num(req) ? pool - req : null;
+}
+function recruiterCoverage(){
+  const names = terminals().map(t=>t.contacts?.recruiter).filter(Boolean);
+  return { recruiters:[...new Set(names)], covered:names.length };
+}
+function terminalName(t){ return `${t.name}${t.code ? ` (${t.code})` : ''}`; }
+function profileImage(t){ return t?.profile?.image && /^data:image\/(webp|png|jpeg);base64,/.test(t.profile.image) ? `<img class="profile-image" src="${t.profile.image}" alt="${esc(t.name)} reference">` : `<div class="empty">No terminal profile image has been uploaded yet for ${esc(t.name)}.</div>`; }
+function netGrowth(rec){ return rec && num(rec.added) && num(rec.exited) ? rec.added-rec.exited : null; }
+function safeDelta(value, baseline){ if(!num(value) || !num(baseline) || baseline===0) return null; return ((value-baseline)/baseline)*100; }
+function deltaBadge(delta){ if(delta==null) return ''; const up = delta >= 0; const sign = up ? '+' : ''; return `<span class="metric-delta ${up?'':'down'}">${sign}${Math.round(delta)}%</span>`; }
+function card(label, value, note='', cls='teal', delta=null){
+  return `<div class="metric-card"><div class="metric-top"><div class="metric-label">${esc(label)}</div>${deltaBadge(delta)}</div><div class="metric-value ${cls}">${esc(value)}</div><div class="metric-note">${esc(note)}</div></div>`;
+}
+function primaryNav(){
+  return [
+    ['Overview','⌂'],['Capacity','🚚'],['Reports','📊'],['Marketing','📣'],['Projects','📋']
+  ];
+}
+function adminNav(){ return [['Data Center','🗄'],['Settings','⚙']]; }
+function renderNav(){
+  $('primaryNav').innerHTML = primaryNav().map(([name,ico])=>`<button class="nav-btn ${tab===name?'active':''}" onclick="setTab('${name}')"><span class="ico">${ico}</span><span>${name}</span></button>`).join('');
+  $('adminNav').innerHTML = adminNav().map(([name,ico])=>`<button class="nav-btn ${tab===name?'active':''}" onclick="setTab('${name}')"><span class="ico">${ico}</span><span>${name}</span></button>`).join('');
+}
+function setTab(next){ tab = next; render(); }
+function setReportView(v){ reportView=v; render(); }
+function setWeek(v){ selectedWeek=v; render(); }
+function setTerminal(v){ selectedTerminal=v; render(); }
+function topHeader(title, subtitle, controls=''){
+  return `<div class="topline"><div><div class="eyebrow">North America | Internal Logistics</div><h2 class="page-title">${esc(title)}</h2><div class="page-subtitle">${subtitle}</div></div><div class="top-controls">${controls}</div></div>`;
+}
+function controlsOverview(){
+  return `<div class="control"><select onchange="setTerminal(this.value)"><option value="">All Terminals</option>${terminals().map(t=>`<option value="${esc(t.code)}" ${selectedTerminal===t.code?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div><div class="meta-update">Last updated: ${esc(d.snapshot || 'Current')}</div>`;
+}
+function overviewPage(){
+  const week = selectedWeek || lastWeek();
+  const rec = networkRec(week) || {};
+  const prevWeeks = allWeeks();
+  const idx = prevWeeks.indexOf(week);
+  const last4 = prevWeeks.slice(Math.max(0,idx-4), idx);
+  const metricAvg = k => avg(last4.map(w=>networkRec(w)?.[k]));
+  const currentPeriod = currentRequirementPeriod();
+  const viewTerms = selectedTerminal ? terminals().filter(t=>t.code===selectedTerminal) : terminals();
+  const pool = sum(viewTerms.map(t=>t.capacity?.pool));
+  const req = sum(viewTerms.map(t=>requirementFor(t,currentPeriod)));
+  const gap = num(pool)&&num(req)?pool-req:null;
+  const shortages = viewTerms.map(t=>({t, bal:balanceFor(t,currentPeriod)})).filter(x=>num(x.bal)).sort((a,b)=>a.bal-b.bal);
+  const worst = shortages.slice(0,5);
+  const coverage = recruiterCoverage();
+  const inBalance = shortages.filter(x=>x.bal>=0).length;
+  const moderate = shortages.filter(x=>x.bal<0 && x.bal>=-29).length;
+  const major = shortages.filter(x=>x.bal<=-30).length;
+  const watchRows = worst.map(({t,bal})=>`<tr><td>${esc(terminalName(t))}</td><td class="num">${fmt(requirementFor(t,currentPeriod))}</td><td class="num">${fmt(t.capacity?.pool)}</td><td class="num ${bal<0?'neg':'pos'}">${fmt(bal)}</td><td>${esc(t.contacts?.recruiter || '—')}</td></tr>`).join('');
+  return topHeader('Operational Command Center','Overview | Network Capacity, Requirements & Balance',controlsOverview()) +
+  `<div class="cards">
+      ${card('Drivers Added', fmt(rec.added), `${weekDisplay(week)}`, 'teal', safeDelta(rec.added, metricAvg('added')))}
+      ${card('Terminations', fmt(rec.exited), `${weekDisplay(week)}`, 'red', safeDelta(rec.exited, metricAvg('exited')))}
+      ${card('Net Growth', fmt(netGrowth(rec)), `${weekDisplay(week)}`, 'green', safeDelta(netGrowth(rec), avg(last4.map(w=>netGrowth(networkRec(w)||{})))))}
+      ${card('Total Leads', fmt(rec.leads), `${weekDisplay(week)}`, 'teal', safeDelta(rec.leads, metricAvg('leads')))}
+      ${card('Applications', fmt(rec.applications), `${weekDisplay(week)}`, 'teal', safeDelta(rec.applications, metricAvg('applications')))}
+      ${card('In Process', fmt(rec.processing), `${weekDisplay(week)}`, 'teal', safeDelta(rec.processing, metricAvg('processing')))}
+   </div>
+   <div class="grid-2">
+     <section class="panel">
+       <h3>North America Terminal Footprint</h3>
+       <div class="panel-sub">Driver capacity balance based on current pool vs. ${esc(currentPeriod)} requirement plan</div>
+       <div class="split-2">
+         <div>
+           <div class="summary-list">
+             <div class="summary-row"><div class="big">Total terminals</div><div><b>${viewTerms.length}</b></div></div>
+             <div class="summary-row"><div class="big">Drivers in pool</div><div><b>${fmt(pool)}</b></div></div>
+             <div class="summary-row"><div class="big">Drivers required</div><div><b>${fmt(req)}</b></div></div>
+             <div class="summary-row"><div class="big">Network balance</div><div><b class="${gap<0?'neg':'pos'}">${fmt(gap)}</b></div></div>
+           </div>
+           <div class="legend">
+             <span><span class="dot red"></span>Major shortage (${major})</span>
+             <span><span class="dot orange"></span>Moderate shortage (${moderate})</span>
+             <span><span class="dot green"></span>In balance (${inBalance})</span>
+           </div>
+           <div class="small-note">Overview defaults to the latest reported week and the latest current requirement plan in the capacity dataset.</div>
+         </div>
+         <div>
+           ${rankPanel(worst,true)}
+         </div>
+       </div>
+     </section>
+     <section class="panel">
+       <h3>Strategic Insights</h3>
+       <div class="panel-sub">Executive signals generated from current network data</div>
+       <div class="insight-stack">
+         <div class="insight red"><strong>Major Shortages</strong><p>${worst.length?`${worst.map(x=>`${x.t.name} (${fmt(x.bal)})`).slice(0,3).join(', ')} are the largest open capacity gaps in the network.`:'No major shortage terminals are currently loaded.'}</p></div>
+         <div class="insight teal"><strong>Recruiter Coverage</strong><p>${coverage.recruiters.length} recruiters are currently assigned across ${coverage.covered} active terminal records. Current recruiter set: ${coverage.recruiters.join(', ')}.</p></div>
+         <div class="insight green"><strong>Network Momentum</strong><p>${num(rec.added)&&num(rec.exited)?`The latest reported week closed at ${fmt(netGrowth(rec))} net drivers (${fmt(rec.added)} added vs. ${fmt(rec.exited)} exited).`: 'Latest weekly recruitment summary is not available.'}</p></div>
+       </div>
+     </section>
+   </div>
+   <div class="grid-3">
+     <section class="panel chart">
+       <h3>Capacity Trend</h3>
+       <div class="panel-sub">Drivers added, terminations and net growth</div>
+       ${trendChart()}
+     </section>
+     <section class="panel">
+       <h3>Terminal Shortage Ranking</h3>
+       <div class="panel-sub">Largest driver gaps (Pool − Required)</div>
+       ${rankPanel(worst,false)}
+     </section>
+     <section class="panel">
+       <h3>Terminal Watchlist</h3>
+       <div class="panel-sub">Key terminals by current shortage</div>
+       <table><thead><tr><th>Terminal</th><th class="num">Req</th><th class="num">Pool</th><th class="num">Balance</th><th>Recruiter</th></tr></thead><tbody>${watchRows || '<tr><td colspan="5" class="muted">No terminal watchlist data available.</td></tr>'}</tbody></table>
+     </section>
+   </div>`;
+}
+function rankPanel(worst, compact){
+  const items = worst.length ? worst.map(({t,bal},i)=>{
+    const width = Math.max(12, Math.round((Math.abs(bal)/Math.max(...worst.map(x=>Math.abs(x.bal)),1))*100));
+    return `<div class="rank-row"><div class="rank-badge">${i+1}</div><div><b>${esc(t.code)}</b></div><div class="track"><div class="bar red" style="width:${width}%"></div></div><div class="neg" style="text-align:right">${fmt(bal)}</div></div>`;
+  }).join('') : '<div class="empty">No shortage ranking available.</div>';
+  return `${compact?'':'<div class="rank-list">'}${items}${compact?'<div class="small-note">Terminals shown reflect currently loaded driver pool and requirement values.</div>':''}${compact?'':'</div>'}`;
+}
+function trendChart(){
+  const weeks = allWeeks().slice(-6);
+  const recs = weeks.map(w=>networkRec(w)||{});
+  const maxVal = Math.max(1,...recs.flatMap(r=>[r.added||0,r.exited||0,Math.max(netGrowth(r)||0,0)]));
+  const width = 620, height = 210, pad = 28, chartH = 130, step = 92;
+  const linePts = recs.map((r,i)=>{
+    const v = netGrowth(r) || 0;
+    const x = pad + i*step + 23;
+    const y = pad + chartH - (v/maxVal)*chartH;
+    return `${x},${y}`;
+  }).join(' ');
+  let bars='';
+  recs.forEach((r,i)=>{
+    const x0 = pad + i*step;
+    const addH = ((r.added||0)/maxVal)*chartH;
+    const exH = ((r.exited||0)/maxVal)*chartH;
+    bars += `<rect x="${x0+12}" y="${pad+chartH-addH}" width="24" height="${addH}" rx="4" fill="#15a7cd"></rect>`;
+    bars += `<rect x="${x0+42}" y="${pad+chartH-exH}" width="24" height="${exH}" rx="4" fill="#ef6a63"></rect>`;
+    bars += `<text x="${x0+6}" y="${height-18}" font-size="11" fill="#5e7688">${esc(isoWeekLabel(weeks[i]))}</text>`;
+  });
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Weekly driver trend"><line x1="${pad}" y1="${pad+chartH}" x2="${width-12}" y2="${pad+chartH}" stroke="#dbe6ee"></line>${bars}<polyline points="${linePts}" fill="none" stroke="#123b64" stroke-width="3"></polyline>${recs.map((r,i)=>{const v=netGrowth(r)||0;const x=pad+i*step+23;const y=pad+chartH-(v/maxVal)*chartH;return `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#123b64" stroke-width="2"></circle>`}).join('')}<g font-size="12" fill="#5e7688"><text x="16" y="18">Added</text><text x="70" y="18">Terminations</text><text x="170" y="18">Net growth</text></g><rect x="0" y="8" width="10" height="10" rx="2" fill="#15a7cd"></rect><rect x="54" y="8" width="10" height="10" rx="2" fill="#ef6a63"></rect><line x1="140" y1="13" x2="160" y2="13" stroke="#123b64" stroke-width="3"></line></svg>`;
+}
+function capacityPage(){
+  const week = selectedWeek || lastWeek();
+  const rec = networkRec(week) || {};
+  const currentPeriod = currentRequirementPeriod();
+  const termList = terminals();
+  const selected = selectedTerminal ? termByCode(selectedTerminal) : null;
+  const controls = `<div class="control"><select onchange="setWeek(this.value)">${allWeeks().map(w=>`<option value="${w}" ${week===w?'selected':''}>${weekDisplay(w)}</option>`).join('')}</select></div><div class="control"><select onchange="setTerminal(this.value)"><option value="">All Terminals</option>${termList.map(t=>`<option value="${esc(t.code)}" ${selectedTerminal===t.code?'selected':''}>${esc(terminalName(t))}</option>`).join('')}</select></div><div class="meta-update">Latest requirement plan: ${esc(currentPeriod)}</div>`;
+  let html = topHeader('Capacity','Current pool, requirements, recruiting context and terminal intelligence',controls);
+  if(!selected){
+    const rows = termList.map(t=>({
+      t,
+      req: requirementFor(t,currentPeriod),
+      bal: balanceFor(t,currentPeriod)
+    })).sort((a,b)=> (a.bal ?? 9999) - (b.bal ?? 9999));
+    const pool = sum(rows.map(r=>r.t.capacity?.pool));
+    const req = sum(rows.map(r=>r.req));
+    const gap = num(pool)&&num(req)?pool-req:null;
+    html += `<div class="cards">
+      ${card('Driver Pool', fmt(pool), 'All terminals', 'teal')}
+      ${card('Drivers Required', fmt(req), currentPeriod, 'teal')}
+      ${card('Capacity Balance', fmt(gap), 'Pool − Required', gap<0?'red':'green')}
+      ${card('Latest Leads', fmt(rec.leads), weekDisplay(week), 'teal')}
+      ${card('Applications', fmt(rec.applications), weekDisplay(week), 'teal')}
+      ${card('Processing', fmt(rec.processing), weekDisplay(week), 'teal')}
+    </div>`;
+    html += `<div class="grid-2">
+      <section class="panel">
+        <h3>All Terminal Capacity Table</h3>
+        <div class="panel-sub">Defaulting to all terminals. Weekly recruiting metrics are currently available at network level; table below focuses on terminal capacity and ownership.</div>
+        <table><thead><tr><th>Terminal</th><th>Recruiter</th><th>Terminal Mgr</th><th class="num">Pool</th><th class="num">Required</th><th class="num">Balance</th><th class="num">Q1 Need</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(terminalName(r.t))}</b></td><td>${esc(r.t.contacts?.recruiter||'—')}</td><td>${esc(r.t.contacts?.terminal_manager||'—')}</td><td class="num">${fmt(r.t.capacity?.pool)}</td><td class="num">${fmt(r.req)}</td><td class="num ${r.bal<0?'neg':'pos'}">${fmt(r.bal)}</td><td class="num">${fmt(requirementFor(r.t,'2027-Q1'))}</td></tr>`).join('')}</tbody></table>
+      </section>
+      <section class="panel">
+        <h3>Network Watchouts</h3>
+        <div class="panel-sub">Where capacity pressure is most acute</div>
+        ${rankPanel(rows.slice(0,7),false)}
+        <div class="small-note">Jacksonville has been set to a Q1 requirement of 3 drivers based on your update.</div>
+      </section>
+    </div>`;
+  } else {
+    const bal = balanceFor(selected,currentPeriod);
+    const p = selected.profile || {};
+    html += `<div class="terminal-hero">
+      <section class="panel">
+        <h3>${esc(selected.name)} Capacity Snapshot</h3>
+        <div class="panel-sub">${esc(selected.code)} | Default network week ${esc(weekDisplay(week))}</div>
+        <div class="terminal-grid">
+          <div class="mini-card"><div class="k">Driver Pool</div><div class="v">${fmt(selected.capacity?.pool)}</div></div>
+          <div class="mini-card"><div class="k">Required</div><div class="v">${fmt(requirementFor(selected,currentPeriod))}</div></div>
+          <div class="mini-card"><div class="k">Balance</div><div class="v ${bal<0?'neg':'pos'}">${fmt(bal)}</div></div>
+          <div class="mini-card"><div class="k">Q1 Requirement</div><div class="v">${fmt(requirementFor(selected,'2027-Q1'))}</div></div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item"><b>Terminal Manager</b>${esc(selected.contacts?.terminal_manager || 'Pending')}</div>
+          <div class="contact-item"><b>Driver Manager</b>${esc(selected.contacts?.driver_manager || 'Pending')}</div>
+          <div class="contact-item"><b>Recruiter</b>${esc(selected.contacts?.recruiter || 'Pending')}</div>
+          <div class="contact-item"><b>Carrier Haulage Sourcing Mgr</b>${esc(selected.contacts?.carrier_haulage_sourcing_manager || 'Pending')}</div>
+        </div>
+        <div class="split-2" style="margin-top:14px">
+          <div class="panel tight"><h3 style="font-size:15px">Operating Snapshot</h3><div class="summary-list">
+            <div class="summary-row"><div>Typical weekly pay</div><div><b>${esc(p.weekly_pay || 'Pending')}</b></div></div>
+            <div class="summary-row"><div>Typical volume</div><div><b>${esc(p.volume || 'Pending')}</b></div></div>
+            <div class="summary-row"><div>Freight profile</div><div><b>${esc(p.freight || 'Pending')}</b></div></div>
+            <div class="summary-row"><div>Illustrative rates</div><div><b>${esc(p.illustrative_rates || 'Pending')}</b></div></div>
+          </div></div>
+          <div class="panel tight"><h3 style="font-size:15px">Lane / Value Highlights</h3>
+            <div>${(p.lanes||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('') || '<span class="muted">Awaiting lane list.</span>'}</div>
+            <div style="margin-top:10px">${(p.value_propositions||[]).slice(0,8).map(x=>`<span class="pill">${esc(x)}</span>`).join('') || '<span class="muted">Awaiting value proposition list.</span>'}</div>
+            <div class="small-note">${esc(p.notes || 'Additional terminal notes pending.')}</div>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <h3>Terminal Intelligence</h3>
+        <div class="panel-sub">Visual reference and local operating context</div>
+        ${profileImage(selected)}
+        <div class="small-note">Terminal-level weekly recruiting metrics are not yet loaded in the source dataset. Once supplied, this view can show weekly added, exits, leads, applications, and processing for ${esc(selected.name)} specifically.</div>
+      </section>
+    </div>`;
+  }
+  return html;
+}
+function reportsPage(){
+  const controls = `<div class="control"><select onchange="setReportView(this.value)"><option value="Bowler" ${reportView==='Bowler'?'selected':''}>Bowler</option><option value="Weekly" ${reportView==='Weekly'?'selected':''}>Weekly</option></select></div><button class="secondary" onclick="window.print()">Print / PDF</button>`;
+  let html = topHeader('Reports','Bowler and weekly reporting views',controls);
+  html += reportView === 'Bowler' ? bowlerReport() : weeklyReport();
+  return html;
+}
+function bowlerReport(){
+  const weeks = allWeeks().filter(w=>w.startsWith('2026-'));
+  const current = weeks[weeks.length-1];
+  const recs = weeks.map(w=>networkRec(w)||{});
+  const total = key => sum(recs.map(r=>r[key]));
+  const pyWeeks = allWeeks().filter(w=>w.startsWith('2025-')).slice(0,weeks.length);
+  const pyTotal = key => sum(pyWeeks.map(w=>networkRec(w)?.[key]));
+  const latestGapEstimate = [...recs].reverse().map(r=>r.gap_estimate).find(v=>num(v));
+  const latestGapReported = [...recs].reverse().map(r=>r.gap_reported).find(v=>num(v));
+  const notes = (d.bowler_notes||d.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('');
+  return `<div class="cards">
+      ${card('Recruited YTD', fmt(total('added')), 'Prior year same span: '+fmt(pyTotal('added')), 'teal')}
+      ${card('Terminated YTD', fmt(total('exited')), 'Prior year same span: '+fmt(pyTotal('exited')), 'red')}
+      ${card('Net Growth YTD', fmt((total('added')||0)-(total('exited')||0)), '2026 actual', 'green')}
+      ${card('Estimated Capacity Gap', fmt(latestGapEstimate), 'Reconstructed from weekly movement', 'red')}
+      ${card('Reported Capacity Gap', fmt(latestGapReported), 'Latest bowler source', 'red')}
+      ${card('Latest Reporting Week', weekDisplay(current), 'Current source cutoff', 'teal')}
+   </div>
+   <section class="panel"><h3>Annual KPI Bowler</h3><div class="panel-sub">Target rows intentionally excluded. Actuals and prior-year references only.</div><table><thead><tr><th>KPI</th>${weeks.map(w=>`<th class="num">${esc(isoWeekLabel(w))}</th>`).join('')}</tr></thead><tbody>
+      ${['added','exited','gap_estimate','leads','applications','processing'].map(key=>`<tr><td>${esc({added:'Driver recruitment (actual)',exited:'Driver termination (actual)',gap_estimate:'Estimated capacity gap',leads:'Driver leads',applications:'Applications',processing:'Processing'}[key])}</td>${weeks.map(w=>`<td class="num">${fmt(networkRec(w)?.[key])}</td>`).join('')}</tr>`).join('')}
+   </tbody></table></section>
+   <section class="panel chart"><h3>Weekly Driver Movement</h3><div class="panel-sub">Network actuals for 2026</div>${trendChart()}</section>
+   <section class="panel"><h3>Source Notes</h3>${notes?`<ul>${notes}</ul>`:'<div class="empty">No notes were loaded.</div>'}</section>`;
+}
+function weeklyReport(){
+  const week = selectedWeek || lastWeek();
+  const all = allWeeks();
+  const idx = all.indexOf(week);
+  const prior = all.slice(Math.max(0,idx-4), idx);
+  const rec = networkRec(week) || {};
+  const avgMetric = key => avg(prior.map(w=>networkRec(w)?.[key]));
+  const changeText = key => {
+    const base = avgMetric(key), val = rec[key];
+    if(!num(base) || !num(val) || base===0) return '—';
+    const pct = ((val-base)/base)*100;
+    return `${pct>=0?'+':''}${Math.round(pct)}% vs prior 4W avg`;
+  };
+  return `<div class="cards">
+      ${card('Driver Recruitment', fmt(rec.added), changeText('added'), 'teal')}
+      ${card('Driver Termination', fmt(rec.exited), changeText('exited'), 'red')}
+      ${card('Estimated Capacity Gap', fmt(rec.gap_estimate), 'Selected week', 'red')}
+      ${card('Leads', fmt(rec.leads), changeText('leads'), 'teal')}
+      ${card('Applications', fmt(rec.applications), changeText('applications'), 'teal')}
+      ${card('Processing', fmt(rec.processing), changeText('processing'), 'teal')}
+   </div>
+   <section class="panel"><h3>Weekly Volume Meeting Summary</h3><div class="panel-sub">Selected week: ${esc(weekDisplay(week))} | Prior 4-week average comparison</div><table><thead><tr><th>Metric</th><th class="num">Selected Week</th><th class="num">Prior 4W Avg</th><th>Comment</th></tr></thead><tbody>
+   ${[
+      ['Driver recruitment','added'],['Driver termination','exited'],['Estimated capacity gap','gap_estimate'],['Leads','leads'],['Applications','applications'],['Processing','processing']
+   ].map(([label,key])=>`<tr><td>${esc(label)}</td><td class="num">${fmt(rec[key])}</td><td class="num">${fmt(avgMetric(key))}</td><td>${esc(changeText(key))}</td></tr>`).join('')}
+   </tbody></table></section>
+   <section class="panel"><h3>Business Updates</h3>${(d.updates||[]).filter(x=>x.week===week).map(x=>`<p>${esc(x.text)}</p>`).join('') || '<div class="empty">No weekly narrative updates have been loaded for this week yet.</div>'}</section>`;
+}
+function marketingPage(){
+  const spend = sum((d.marketing||[]).map(x=>x.spend));
+  const leads = sum((d.marketing||[]).map(x=>x.leads));
+  const invoices = sum((d.marketing||[]).map(x=>x.invoices));
+  return topHeader('Marketing','Campaign performance and spend visibility') + `<div class="cards">${card('Spend',fmt(spend),'Loaded campaigns','teal')}${card('Leads',fmt(leads),'Loaded campaigns','teal')}${card('Open Invoices',fmt(invoices),'Loaded campaigns','teal')}</div><section class="panel"><h3>Campaign Performance</h3><table><thead><tr><th>Platform</th><th>Campaign</th><th>Start</th><th>End</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Cost / Lead</th><th class="num">Open Invoices</th></tr></thead><tbody>${(d.marketing||[]).map(x=>`<tr><td>${esc(x.platform)}</td><td>${esc(x.campaign)}</td><td>${esc(x.start)}</td><td>${esc(x.end)}</td><td class="num">${fmt(x.spend)}</td><td class="num">${fmt(x.leads)}</td><td class="num">${num(x.spend)&&num(x.leads)&&x.leads?fmt(x.spend/x.leads):'—'}</td><td class="num">${fmt(x.invoices)}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">No marketing rows loaded.</td></tr>'}</tbody></table></section>`;
+}
+function projectsPage(){
+  return topHeader('Projects','Strategic initiatives and milestones') + ((d.projects||[]).map(x=>`<section class="panel"><h3>${esc(x.name)}</h3><div class="panel-sub">Owner: ${esc(x.owner || 'Pending')}</div><p><span class="pill">${esc(x.status || 'Open')}</span></p><p>${esc(x.update || 'No update provided.')}</p><p><b>Next step:</b> ${esc(x.next || 'Pending')}</p></section>`).join('') || '<section class="panel"><div class="empty">No projects have been loaded yet.</div></section>');
+}
+function dataCenterPage(){
+  const status = preview ? 'Local preview only' : (adminKey ? 'Editing unlocked' : 'Read only until ADMIN_KEY is entered');
+  return topHeader('Data Center','Import, export and administer the consolidated dataset') + `<section class="panel"><h3>Administrator Access</h3><div class="panel-sub">${esc(status)}</div><div class="admin-actions"><button class="secondary" onclick="unlockAdmin()">${adminKey?'Change ADMIN_KEY':'Unlock Editing'}</button><button class="secondary" onclick="adminKey=''; render()">Lock Editing</button><button class="secondary" onclick="downloadData()">Export Current Dataset</button></div></section><section class="panel"><h3>Import Reviewed Dataset</h3><div class="panel-sub">Use the reviewed JSON package prepared for this dashboard. This replaces the currently stored dataset.</div><input type="file" accept=".json,application/json" onchange="stageImport(this.files[0])"><div id="reviewBox" class="small-note" style="margin-top:8px">No file selected yet.</div><div class="admin-actions"><button class="primary" onclick="applyImport()">Apply Reviewed Import</button></div><div id="importMsg" class="msg"></div></section>`;
+}
+function settingsPage(){
+  return topHeader('Settings','Shared configuration and platform notes') + `<section class="panel"><h3>Configuration</h3><div class="summary-list"><div class="summary-row"><div>Conversion assumption</div><div><b>${fmt(d.conversion)}%</b></div></div><div class="summary-row"><div>Viewer access</div><div><b>${preview?'Local preview file':'Protected by Render VIEWER_KEY'}</b></div></div><div class="summary-row"><div>Admin updates</div><div><b>Protected by ADMIN_KEY</b></div></div><div class="summary-row"><div>Latest reported week</div><div><b>${esc(weekDisplay(lastWeek()))}</b></div></div></div><div class="small-note">Seattle / Sumner and Vancouver can be enriched further when you provide terminal profile visuals and local operating details.</div></section>`;
+}
+async function unlockAdmin(){
+  const k = prompt('Enter your Render ADMIN_KEY');
+  if(!k) return;
+  if(preview){ adminKey = k; render(); return; }
+  const r = await fetch('/api/admin',{method:'POST',headers:{'X-Admin-Key':k}});
+  if(!r.ok){ alert('ADMIN_KEY not accepted.'); return; }
+  adminKey = k; render();
+}
+async function stageImport(file){
+  pending = null;
+  if(!file){ const el=$('reviewBox'); if(el) el.textContent='No file selected yet.'; return; }
+  try{
+    const text = await file.text();
+    const json = JSON.parse(text);
+    const ok = json && json.schema===3 && Array.isArray(json.terminals) && Array.isArray(json.recruitment) && Array.isArray(json.marketing) && Array.isArray(json.projects) && Array.isArray(json.updates) && Array.isArray(json.periods);
+    if(!ok) throw new Error('Invalid V3/V4 dataset structure.');
+    pending = json;
+    const el=$('reviewBox');
+    if(el) el.textContent = `Ready to import: ${json.terminals.length} terminals, ${json.recruitment.length} recruitment rows, ${json.marketing.length} marketing rows, ${json.projects.length} projects.`;
+  }catch(err){
+    const el=$('reviewBox'); if(el) el.textContent = err.message;
+  }
+}
+async function applyImport(){
+  if(!pending) return alert('Choose a reviewed JSON file first.');
+  if(!confirm('Replace the current stored dataset with the reviewed import?')) return;
+  if(preview){ d = pending; pending = null; render(); alert('Preview updated locally.'); return; }
+  if(!adminKey) return alert('Unlock editing first with your ADMIN_KEY.');
+  const r = await fetch('/api/data',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-Admin-Key':adminKey,'X-Revision':revision},
+    body: JSON.stringify(pending)
+  });
+  if(!r.ok){ alert(await r.text()); return; }
+  pending = null;
+  await load();
+  alert('Shared dashboard data updated.');
+}
+function downloadData(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+  a.download='first-mile-dashboard-export.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function render(){
+  renderNav();
+  let html='';
+  if(tab==='Overview') html = overviewPage();
+  if(tab==='Capacity') html = capacityPage();
+  if(tab==='Reports') html = reportsPage();
+  if(tab==='Marketing') html = marketingPage();
+  if(tab==='Projects') html = projectsPage();
+  if(tab==='Data Center') html = dataCenterPage();
+  if(tab==='Settings') html = settingsPage();
+  $('app').innerHTML = html;
+}
+async function load(){
+  if(preview){
+    d = JSON.parse(document.getElementById('preview-data').textContent);
+  } else {
+    const r = await fetch('/api/data',{cache:'no-store'});
+    if(!r.ok) throw new Error('Server returned '+r.status);
+    revision = r.headers.get('X-Revision') || '';
+    d = await r.json();
+  }
+  if(!selectedWeek) selectedWeek = lastWeek();
+  render();
+}
+load().catch(err => { $('app').innerHTML = `<section class="panel"><h3>Unable to load dashboard</h3><p>${esc(err.message)}</p></section>`; });
+if(!preview){ setInterval(()=>{ if(!document.hidden && !pending && tab!=='Data Center') load().catch(()=>{}); }, 30000); }
+</script>
+</body>
+</html>
